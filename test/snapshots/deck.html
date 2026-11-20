@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Test deck: every type</title>
+    <meta name="description" content="One slide of each type, for the snapshot test." />
+    <link rel="stylesheet" href="runtime/deck.css" />
+    <link rel="stylesheet" href="runtime/themes/dark.css" />
+    <style>:root { --deck-theme-1: #12467A; }</style>
+  </head>
+  <body>
+    <div class="reveal" data-reveal="{&quot;slideNumber&quot;:&quot;c&quot;,&quot;transition&quot;:&quot;slide&quot;}">
+      <div class="slides">
+        <section
+          data-markdown
+          data-separator="^\r?\n---\r?\n$"
+          data-separator-vertical="^\r?\n--\r?\n$"
+          data-separator-notes="^Note:"
+        >
+          <script type="text/template">
+# Headline
+
+## Only text, centred and big
+
+---
+
+![Wide](assets/wide.svg)
+![Tall](assets/tall.svg)
+
+---
+
+<!-- .slide: class="light" -->
+
+## Figure
+
+Text, then pictures.
+
+![Wide](assets/wide.svg)
+Its caption.
+
+---
+
+<!-- .slide: class="cards" -->
+
+## Sections
+
+### One
+First section.
+
+### Two
+Second section. <!-- .element: class="fragment" -->
+
+--
+
+<!-- .slide: class="spectrum dark" data-background-color="theme-2" -->
+
+## Below
+
+### Three
+A vertical slide.
+
+### Four
+With a fill.
+
+---
+
+<!-- .slide: class="split" -->
+
+# Split
+
+## The opening
+
+- Then the rest
+- On the right
+
+---
+
+<!-- .slide: class="prose" -->
+
+## Prose
+
+A paragraph, then code that ends a script tag:
+
+```html
+<script>alert(1)__SCRIPT_END__
+```
+
+Note:
+Speaker notes stay hidden.
+
+---
+
+<!-- .slide: class="dark" data-background-image="assets/wide.svg" data-tint="theme-3" -->
+
+# On a background picture
+
+---
+
+## Charts
+
+![Slides each quarter](assets/quarters.csv "bar")
+
+<div data-chart="echarts" data-config='{"xAxis":{"data":["Q1","Q2"]},"yAxis":{},"series":[{"type":"bar","data":[12,18]}]}'></div>
+
+---
+
+![A missing picture](assets/not-here.svg)
+          </script>
+        </section>
+      </div>
+    </div>
+
+    <script type="application/json" id="deck-csv">{"assets/quarters.csv":"Quarter,Slides\nQ1,15\nQ2,18\nQ3,\"1,200\"\n"}</script>
+    <script src="runtime/echarts.min.js"></script>
+    <script src="runtime/chart.umd.min.js"></script>
+    <script src="runtime/deck.js"></script>
+  </body>
+</html>

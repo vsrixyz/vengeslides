@@ -5,7 +5,7 @@ import test from 'node:test';
 import {distDir, prepare, renderDeck} from 'vengeslides';
 import {root} from '../lib/dist.js';
 
-const {deck} = prepare(path.join(root, 'examples/glou-glou/glou-glou.md'));
+const {deck} = prepare(path.join(root, 'test/fixtures/deck.md'));
 
 test('exports the public API only', async () => {
   assert.equal(distDir, path.join(root, 'dist'));

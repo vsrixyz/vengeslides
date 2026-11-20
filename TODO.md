@@ -59,6 +59,11 @@ Fixed: a finding written as a `>` quote ("No top or recent title in the scan men
 
 Newest first. What changed and why, one entry per working session.
 
+### 2026-11-20: tests get their own deck (`editor`)
+
+- **Why:** the snapshot and API tests built `examples/glou-glou`, so editing an example to try something out failed the tests with no bug.
+- **Now:** they build `test/fixtures/deck.md`, a short deck written for them: one slide of each type, a vertical slide, a built-in theme, accent, Reveal options, copied and missing pictures, a CSV and a JSON chart, a background picture, `</script>` in code, notes. Its pictures are SVGs so every file is text. `examples/` is free to edit.
+
 ### 2026-11-19: Deck toolbar (`editor`)
 
 - **Why:** the Deck box only showed what a deck already set, so nobody could see what else there was.

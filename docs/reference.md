@@ -546,7 +546,7 @@ Opens the library of `examples/` at http://localhost:8090; pick a deck to edit i
 npm test
 ```
 
-Checks the front matter parser, that `dist/` is up to date, that `docs/reference.md` documents every token and slide class, and that building [`examples/glou-glou/`](../examples/glou-glou/) matches the files in `test/snapshots/`. After an intended change, rewrite the snapshots with `UPDATE=1 npm test` and review the diff.
+Checks the front matter parser, that `dist/` is up to date, that `docs/reference.md` documents every token and slide class, and that building [`test/fixtures/deck.md`](../test/fixtures/deck.md) matches the files in `test/snapshots/`. That deck is the tests' own, with one slide of each type; the decks in `examples/` are free to edit and no test reads them. After an intended change, rewrite the snapshots with `UPDATE=1 npm test` and review the diff.
 
 ```bash
 npm run dist
