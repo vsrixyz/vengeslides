@@ -17,6 +17,12 @@ Tooling may exist underneath, but the person using it shouldn't feel it. It's bu
 - **Output works anywhere.** Built decks are plain folders that drop into any static site or host, so we never need a plan per site builder.
 - **Base CSS is small and clean; themes add taste.** The base gives structure and good defaults. Themes are embellishment on top, not a rebuild.
 
+## Each session
+
+- **Start with a status report.** Before any work: the branch, whether the working tree is clean, the last few commits, the newest `TODO.md` log entry and the open items under "Next". Then say how they stand against the goals above, in plain words: what moves which goal forward, and what's still missing.
+- **Keep the goals in view.** When a piece of work starts, say which goal it serves. If it serves none, say so before building it.
+- **End clean.** Add a dated entry to the log in `TODO.md` (what changed, why, what was checked and what wasn't), then commit so `git status` shows nothing. If something is left half-done, it gets a line in `TODO.md` rather than sitting uncommitted.
+
 ## How to work
 
 - **Don't rush to act.** Before answering, work out what the user is trying to do, what is still unknown, and what hasn't been tested. Say what is unverified.
