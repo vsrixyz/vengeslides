@@ -10,14 +10,15 @@ description: Showing how every slide in the system works.
 
 # The colour for links, the quote mark and charts.
 # Blank uses the theme's --deck-theme-1. Quote colours: '#12467A'.
-accent:
+accent: '#182b3f'
 
 # A built-in theme name (dark, signal), or a path to your own CSS file.
 # Blank uses the default look.
-theme: 
 
 # Chart libraries, for charts written as JSON: chartjs, echarts. CSV charts don't need this.
 charts: ["chartjs"]
+arrows: true
+theme: dark
 ---
 
 #### Venge-FYI <!-- .element: class="eyebrow" -->
