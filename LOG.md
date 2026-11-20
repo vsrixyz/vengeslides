@@ -13,6 +13,14 @@ What changed and why, one entry per working session, newest first. Open work is 
 - **Later releases moved a week:** Dark mode is 0.6, through Docs at 0.13; 1.0 Full release is due Fri 12 Feb. The placeholder plans carry the new numbers and dates.
 - **Assumed:** level AA, the usual target.
 
+## 2026-11-20: print fits slides at page size (`editor`)
+
+- **Fixed:** in print view, the text fit on sections slides (`fitSlide` in `src/deck-chrome.js`) ran before Reveal moved the slides into their pages, so it measured them at the window's size. A wide window gave too little shrinking and the slide ran off the page (content framework slide 9 lost its last lines); a small window gave too much. Every slide is now fitted again on `pdf-ready`.
+- **Export waits for slide backgrounds too:** the print dialog now also waits for `data-background-image` photos to decode, not just `<img>` pictures, so a cold cache doesn't print blank backgrounds.
+- **Found by** reading the content framework PDF: 35 pages, right size, backgrounds, photos and fonts in; 31 MB because photos go in at camera size (now a line in `TODO.md`).
+- **Checked:** tests; in Chrome at 1280×800 and 2560×1440 windows, slide 9 fits at 0.85 and no slide overflows when `print()` is called; headless Chrome at 1280, 1920 and 2560 gives the same fit.
+- **Not checked:** the real dialog with a cold cache; headless Chrome's PDF leaves out the background photos even after waiting (the dialog in normal Chrome keeps them), not looked into.
+
 ## 2026-11-20: export opens the print dialog (`editor`)
 
 - **Now:** the print view that export opens calls the print dialog by itself, once Reveal says the pages are laid out (`pdf-ready`) and fonts and pictures have loaded. Only the editor's `/_/deck` page with `&print-pdf` does this; a built deck's `?print-pdf` still just shows the pages.

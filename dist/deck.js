@@ -941,7 +941,7 @@ const Rs={id:"highlight",HIGHLIGHT_STEP_DELIMITER:"|",HIGHLIGHT_LINE_DELIMITER:"
     });
     afterReveal(() => fitBoxes(reveal.getCurrentSlide()));
     fitAll();
-    if (document.fonts) document.fonts.ready.then(() => {
+    const refitAll = () => {
       leafSlides(root).forEach(section => {
         const stage = section.querySelector(':scope > .deck-stage[data-fit]');
         if (stage) {
@@ -950,7 +950,10 @@ const Rs={id:"highlight",HIGHLIGHT_STEP_DELIMITER:"|",HIGHLIGHT_LINE_DELIMITER:"
         }
       });
       fitAll();
-    });
+    };
+    if (document.fonts) document.fonts.ready.then(refitAll);
+    // Print view: the first fit ran at the window's size, before the slides moved into their pages.
+    reveal.on('pdf-ready', refitAll);
   }
 
   // Prose scrolls; a fade shows there is more.

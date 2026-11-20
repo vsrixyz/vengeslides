@@ -112,8 +112,9 @@ How a finished deck leaves the editor and reaches the people who'll see it.
 
 - [ ] **Write the plan.** `notes/export.md` is a placeholder: goal, what's decided, what's left out, how it works.
 - [x] **PDF from the browser.** The editor's export tab opens `?print-pdf` in a new tab, then the print dialog. One page per slide, fragments not split.
-- [ ] **Check a printed PDF.** Not yet saved through Chrome's Print dialog and looked at: backgrounds, fonts, pictures, charts.
-- [ ] **A PDF command.** `venge pdf talk.md`, if wanted. Chrome's `--print-to-pdf` flag prints before Reveal lays out the pages, so it has to drive Chrome and wait.
+- [x] **Check a printed PDF.** The content framework deck (35 slides) printed with backgrounds, tinted photos, fonts embedded and text selectable. Charts not checked.
+- [ ] **PDFs are as big as the photos.** Photos go in at camera size (the content framework PDF is 31 MB, almost all 12 photos up to 7008×4672), too big to email and likely why the print preview is slow. A slide needs about 3840px across at most.
+- [ ] **A PDF command.** `venge pdf talk.md`, if wanted. Chrome's `--print-to-pdf` flag prints before Reveal lays out the pages, so it has to drive Chrome and wait. Headless Chrome's own PDF also left out the `data-background-image` photos that the print dialog keeps.
 - [ ] **One HTML file.** A deck someone can open and click through without unpacking a folder. Today a build is a folder.
 - [ ] **Whole-website output.** Decide if this is still wanted.
 - [ ] **Add Reveal's speaker view.** `Note:` text is parsed but never shown. Vendor the notes plugin at Reveal 5.2.0, record its license, turn it on in `src/deck-start.js`, and document the `S` key in `docs/reference.md`.
