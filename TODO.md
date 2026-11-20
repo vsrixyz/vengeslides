@@ -2,22 +2,22 @@
 
 Open work, as releases: one per week, in this order. What's done goes in `LOG.md`; design notes are in `notes/`.
 
-| Release | Goal | Deadline | Next |
-| --- | --- | --- | --- |
-| [0.3 Editor](#03-editor) | Writing a deck in the browser feels easy | Fri 27 Nov | "Changed on disk" loses typing |
-| [0.4 Slide types](#04-slide-types) | A few slide types, each one beautiful | Fri 4 Dec | The eyebrow and the content |
-| [0.5 Dark mode](#05-dark-mode) | Light and dark that really work | Fri 11 Dec | Decide what light and dark mean |
-| [0.6 Themes](#06-themes) | Real themes on a small, clean base | Fri 18 Dec | Audit the base CSS and tokens |
-| [0.7 Venge skin](#07-venge-skin) | Venge itself (editor, library, sidebar) has its own look, apart from the decks | Fri 25 Dec | Write its tasks |
-| [0.8 Library](#08-library) | A redesigned library for finding and opening decks | Fri 1 Jan | Write its tasks |
-| [0.9 Prompt](#09-prompt) | One short prompt turns any markdown into a deck | Fri 8 Jan | Check slides 18–28 of substack-landscape |
-| [0.10 Export](#010-export) | PDF, one HTML file, an easy click-through | Fri 15 Jan | Decide the single-file output |
-| [0.11 Docs](#011-docs) | Crafted documentation for people writing decks and themes | Fri 22 Jan | Write its tasks |
-| [1.0 On npm](#10-on-npm) | Anyone can `npm install` it and start from the README | Fri 29 Jan | Rewrite the README |
+| Release | Goal | Deadline | Plan | Next |
+| --- | --- | --- | --- | --- |
+| [0.3 Editor](#03-editor) | Writing a deck in the browser feels easy | Fri 27 Nov | [editor-design.md](notes/editor-design.md) | "Changed on disk" loses typing |
+| [0.4 Slide types](#04-slide-types) | A few slide types, each one beautiful | Fri 4 Dec | [grid-design.md](notes/grid-design.md) | The eyebrow and the content |
+| [0.5 Dark mode](#05-dark-mode) | Light and dark that really work | Fri 11 Dec | [dark-mode.md](notes/dark-mode.md) (to write) | Decide what light and dark mean |
+| [0.6 Themes](#06-themes) | Real themes on a small, clean base | Fri 18 Dec | [themes.md](notes/themes.md) (to write) | Audit the base CSS and tokens |
+| [0.7 Venge skin](#07-venge-skin) | Venge itself (editor, library, sidebar) has its own look, apart from the decks | Fri 25 Dec | [venge-skin.md](notes/venge-skin.md) (to write) | Write the plan |
+| [0.8 Library](#08-library) | A redesigned library for finding and opening decks | Fri 1 Jan | [library.md](notes/library.md) (to write) | Write the plan |
+| [0.9 Prompt](#09-prompt) | One short prompt turns any markdown into a deck | Fri 8 Jan | [prompt.md](notes/prompt.md) (to write) | Check slides 18–28 of substack-landscape |
+| [0.10 Export](#010-export) | PDF, one HTML file, an easy click-through | Fri 15 Jan | [export.md](notes/export.md) (to write) | Decide the single-file output |
+| [0.11 Docs](#011-docs) | Crafted documentation for people writing decks and themes | Fri 22 Jan | [docs.md](notes/docs.md) (to write) | Write the plan |
+| [1.0 On npm](#10-on-npm) | Anyone can `npm install` it and start from the README | Fri 29 Jan | [npm-release.md](notes/npm-release.md) (to write) | Rewrite the README |
 
 ## 0.3 Editor
 
-Plan: `notes/editor-design.md`.
+Plan: [`notes/editor-design.md`](notes/editor-design.md).
 
 - [ ] **Finish the editor.** Built: `npm run venge` (library) and `npm run edit`, a box per slide, live preview, saved as you type, the slide toolbar and the Deck toolbar. Still to do: search in the markdown pane (a place for it in the pane's sticky header), the Add slide picker, then a version with no install.
 - [ ] **"Changed on disk" loses the box's text.** The editor says to reload, but reloading replaces the box with the file, and there's no draft kept, so unsaved typing is gone. Proposed fix: the editor follows the file, loading changes from disk whenever the box has nothing unsaved. Add a way to collapse the editor: collapsed, it saves first and the disk wins; open, unsaved typing wins. Not decided: whether an open box with nothing unsaved still loads from disk (proposed: yes, or a keystroke saves stale text over the change).
@@ -27,6 +27,8 @@ Plan: `notes/editor-design.md`.
 - [ ] **Some WYSIWYG editing.**
 
 ## 0.4 Slide types
+
+Plan: [`notes/grid-design.md`](notes/grid-design.md).
 
 What Venge can make, and making each type beautiful. Most items were found while checking the example decks.
 
@@ -45,27 +47,40 @@ What Venge can make, and making each type beautiful. Most items were found while
 
 ## 0.5 Dark mode
 
+Plan: [`notes/dark-mode.md`](notes/dark-mode.md) (a placeholder).
+
+- [ ] **Write the plan.** `notes/dark-mode.md` is a placeholder: goal, what's decided, what's left out, how it works.
 - [ ] **A better light/dark.** `dark` mostly means "make the text light", and there's no real light mode. Rethink both names and what they do.
 - [ ] **`spectrum`: dark text on dark fills.** On glou-glou slide 55, the `theme-1` (blue) card keeps the dark body text, which is hard to read. Text keeps its colour on every fill for now.
 
 ## 0.6 Themes
 
+Plan: [`notes/themes.md`](notes/themes.md) (a placeholder).
+
+- [ ] **Write the plan.** `notes/themes.md` is a placeholder: goal, what's decided, what's left out, how it works.
 - [ ] **Audit the base CSS and tokens for excess.** Do this before writing more themes.
 - [ ] **Detailed theming.** Two themes so far: `dark` and `signal`.
 - [ ] **Check Reveal's arrows and progress bar on each theme.** Turned on by `arrows` and `progress-bar`; only seen on content-framework.
 
 ## 0.7 Venge skin
 
-No tasks yet.
+Plan: [`notes/venge-skin.md`](notes/venge-skin.md) (a placeholder).
+
+- [ ] **Write the plan.** `notes/venge-skin.md` is a placeholder: goal, what's decided, what's left out, how it works.
 
 ## 0.8 Library
 
-No tasks yet.
+Plan: [`notes/library.md`](notes/library.md) (a placeholder).
+
+- [ ] **Write the plan.** `notes/library.md` is a placeholder: goal, what's decided, what's left out, how it works.
 
 ## 0.9 Prompt
 
+Plan: [`notes/prompt.md`](notes/prompt.md) (a placeholder).
+
 The longform prompt (`docs/longform-prompt.md`) is an output of this project, beside the editor and the built decks: someone pastes long writing into ChatGPT, Ollama or Claude and gets a deck that uses only our layouts and options. It should ask little of them: one short prompt, nothing to install. First test: `examples/substack-landscape/`, made from a brand-research write-up. Slides 1–17 were checked in a browser; 18–28 weren't.
 
+- [ ] **Write the plan.** `notes/prompt.md` is a placeholder: goal, what's decided, what's left out, how it works.
 - [ ] **Check slides 18–28 of `examples/substack-landscape/`** in Chrome Dev.
 - [ ] **The headline count doesn't match the list.** "Six topics perform well" lists five; the sixth is only in the notes. The prompt's checklist doesn't catch it.
 - [ ] **A slide with no headline.** The Free / Paid split states its point only in the notes.
@@ -76,8 +91,11 @@ The longform prompt (`docs/longform-prompt.md`) is an output of this project, be
 
 ## 0.10 Export
 
+Plan: [`notes/export.md`](notes/export.md) (a placeholder).
+
 How a finished deck leaves the editor and reaches the people who'll see it.
 
+- [ ] **Write the plan.** `notes/export.md` is a placeholder: goal, what's decided, what's left out, how it works.
 - [ ] **PDF output.** There's no command for it yet. See `notes/slide-layout-lessons.md` §3.12: one page per slide, captured from the screen layout.
 - [ ] **One HTML file.** A deck someone can open and click through without unpacking a folder. Today a build is a folder.
 - [ ] **Whole-website output.** Decide if this is still wanted.
@@ -86,12 +104,17 @@ How a finished deck leaves the editor and reaches the people who'll see it.
 
 ## 0.11 Docs
 
-No tasks yet.
+Plan: [`notes/docs.md`](notes/docs.md) (a placeholder).
+
+- [ ] **Write the plan.** `notes/docs.md` is a placeholder: goal, what's decided, what's left out, how it works.
 
 ## 1.0 On npm
 
+Plan: [`notes/npm-release.md`](notes/npm-release.md) (a placeholder).
+
 Done means a stranger can install the package and make a deck by following the README alone.
 
+- [ ] **Write the plan.** `notes/npm-release.md` is a placeholder: goal, what's decided, what's left out, how it works.
 - [ ] **Rewrite the README.** Thin: what it is, install, one example, a link to `docs/reference.md`.
 - [ ] **Clean the repo.** Check for secrets (in files and in git history) and remove files that aren't useful to someone using or working on the package.
 - [ ] **Delete old branches.** `grid-v1` and `new-slide-model` are merged into `main`. The remote branches `package-setup`, `simplify-base-css`, `site-options` and `slide-review-fixes` are fully in `main` too. `claude/grid-design-2afdd8` has 14 commits that never reached `main` (design notes, plus prototypes: the stack arrangement, shapes for 5, 7 and past 9, the petrus deck); check them against `notes/grid-design.md` first.

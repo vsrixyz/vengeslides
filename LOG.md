@@ -2,6 +2,10 @@
 
 What changed and why, one entry per working session, newest first. Open work is in `TODO.md`.
 
+## 2026-11-20: a plan for each release (`editor`)
+
+- **Now:** every release in `TODO.md` links to its plan in `notes/`, in a Plan column and at the top of its section. 0.3 Editor has `editor-design.md` and 0.4 Slide types `grid-design.md`. The other eight are placeholders (`dark-mode`, `themes`, `venge-skin`, `library`, `prompt`, `export`, `docs`, `npm-release`): release, deadline, goal, and "not written yet". Each has a "Write the plan" task in its release.
+
 ## 2026-11-20: work streams become dated releases (`editor`)
 
 - **Why:** "Where it stands" repeated what each section already says; what's useful at a glance is the order and the date.
