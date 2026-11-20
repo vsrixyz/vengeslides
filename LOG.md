@@ -2,6 +2,11 @@
 
 What changed and why, one entry per working session, newest first. Open work is in `TODO.md`.
 
+## 2026-11-20: read the slide layout lessons (`editor`)
+
+- **Read together**, as advice rather than rules. What we took went into `TODO.md`: "Spacing that means what it says" (new, 0.4), notes on "One way to fit content" and "The eyebrow and the content" (0.4), "A better light/dark" (0.5), "Token rules for themes" (new, 0.6) and "PDF output" (0.10). The reading task is done; 0.4's next step is the eyebrow again.
+- **`notes/slide-layout-lessons.md`** opens with "Our take": what we took, what we didn't and why, and what waits.
+
 ## 2026-11-20: Full release, the Obsidian plugin, and the layout lessons (`editor`)
 
 - **1.0 is now Full release** (Fri 5 Feb): the package on npm, and vengeslides.com, where people download whatever there is (perhaps a desktop app, such as Electron). New tasks: launch the site, decide what people download. `notes/npm-release.md` is now `notes/release.md`.

@@ -2,6 +2,14 @@
 
 These lessons come from studying the code of a mature commercial slide editor, called **the originator software** below. They cover three topics: **alignment**, **theming** and **fiddly spacing/overflow/print fixes**. Every lesson has been rewritten for a tool that turns Markdown into reveal.js decks with CSS themes, and exports to live preview, static HTML and PDF.
 
+## Our take (read together 2026-11-20)
+
+Not gospel: the source is a template editor that places elements with JavaScript, in a business-slide house style. Its problems carry over; its answers and numbers mostly don't.
+
+- **Taken, now in `TODO.md`:** one way to fit content (§3.7–3.9) and spacing that means what it says (§1.9, §3.1–3.4) in 0.4 Slide types; text colour from the background (§2.3–2.4) in 0.5 Dark mode; token rules (§2.7) in 0.6 Themes; the PDF checklist (§3.12) in 0.10 Export.
+- **Not taken:** the fixed header, body and footer frame (§1.3–1.4, §1.8), since our slides are centred like posters; their numbers (1280×720, 50px, the 400px side column, 10% optical lift); layer ordering (§2.1), since we have no load race; focal points and face detection (§3.11); warnings on slides (§3.9); advice about Reveal's stock theme, which we don't use.
+- **Later:** per-font size correction (§1.11) and CJK fonts (§2.6), once themes use varied fonts or decks come in other languages.
+
 ## How to read this
 
 The originator software does not use CSS layout for slides. Each slide is a fixed 1280×720 box that a JavaScript engine lays out with absolute positions, using text measured from a hidden DOM. You can't reuse its code. What carries over is the problems it hit and the fixes and numbers it settled on.
