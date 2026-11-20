@@ -1,28 +1,21 @@
 # To do
 
-Open work, by work stream. What's done goes in `LOG.md`; design notes are in `notes/`.
+Open work, as releases: one per week, in this order. What's done goes in `LOG.md`; design notes are in `notes/`.
 
-| Stream | Goal | Where it stands | Next |
+| Release | Goal | Deadline | Next |
 | --- | --- | --- | --- |
-| [Release on npm](#release-on-npm) | Anyone can `npm install` it and start from the README | Not started | Rewrite the README |
-| [Editor](#editor) | Writing a deck in the browser feels easy | Active: boxes, preview, slide and Deck toolbars | "Changed on disk" loses typing |
-| [Slide types](#slide-types) | A few slide types, each one beautiful | In QA on the example decks | The eyebrow and the content |
-| [Dark mode](#dark-mode) | Light and dark that really work | `dark` exists; to rethink | Decide what light and dark mean |
-| [Themes](#themes) | Real themes on a small, clean base | Two: `dark`, `signal` | Audit the base CSS and tokens |
-| [Prompt](#prompt) | One short prompt turns any markdown into a deck | Draft; one source tested | Check slides 18–28 of substack-landscape |
-| [Outputs](#outputs) | PDF, one HTML file, an easy click-through | Builds to a folder | Decide the single-file output |
+| [0.3 Editor](#03-editor) | Writing a deck in the browser feels easy | Fri 27 Nov | "Changed on disk" loses typing |
+| [0.4 Slide types](#04-slide-types) | A few slide types, each one beautiful | Fri 4 Dec | The eyebrow and the content |
+| [0.5 Dark mode](#05-dark-mode) | Light and dark that really work | Fri 11 Dec | Decide what light and dark mean |
+| [0.6 Themes](#06-themes) | Real themes on a small, clean base | Fri 18 Dec | Audit the base CSS and tokens |
+| [0.7 Venge skin](#07-venge-skin) | Venge itself (editor, library, sidebar) has its own look, apart from the decks | Fri 25 Dec | Write its tasks |
+| [0.8 Library](#08-library) | A redesigned library for finding and opening decks | Fri 1 Jan | Write its tasks |
+| [0.9 Prompt](#09-prompt) | One short prompt turns any markdown into a deck | Fri 8 Jan | Check slides 18–28 of substack-landscape |
+| [0.10 Export](#010-export) | PDF, one HTML file, an easy click-through | Fri 15 Jan | Decide the single-file output |
+| [0.11 Docs](#011-docs) | Crafted documentation for people writing decks and themes | Fri 22 Jan | Write its tasks |
+| [1.0 On npm](#10-on-npm) | Anyone can `npm install` it and start from the README | Fri 29 Jan | Rewrite the README |
 
-## Release on npm
-
-Done means a stranger can install the package and make a deck by following the README alone.
-
-- [ ] **Rewrite the README.** Thin: what it is, install, one example, a link to `docs/reference.md`.
-- [ ] **Clean the repo.** Check for secrets (in files and in git history) and remove files that aren't useful to someone using or working on the package.
-- [ ] **Delete old branches.** `grid-v1` and `new-slide-model` are merged into `main`. The remote branches `package-setup`, `simplify-base-css`, `site-options` and `slide-review-fixes` are fully in `main` too. `claude/grid-design-2afdd8` has 14 commits that never reached `main` (design notes, plus prototypes: the stack arrangement, shapes for 5, 7 and past 9, the petrus deck); check them against `notes/grid-design.md` first.
-- [ ] **Proposed: check the name.** Whether `vengeslides` is free on npm.
-- [ ] **Proposed: try it as a stranger.** `npm pack`, install the file in an empty folder, and follow the README from there.
-
-## Editor
+## 0.3 Editor
 
 Plan: `notes/editor-design.md`.
 
@@ -33,7 +26,7 @@ Plan: `notes/editor-design.md`.
 - [ ] **Make slide and cluster options easier to add.** They are HTML comments (`<!-- .slide: class="dark" -->`, `<!-- .cluster: class="stack" -->`), and one slip, such as a missing colon, quietly does nothing. How is not decided.
 - [ ] **Some WYSIWYG editing.**
 
-## Slide types
+## 0.4 Slide types
 
 What Venge can make, and making each type beautiful. Most items were found while checking the example decks.
 
@@ -50,18 +43,26 @@ What Venge can make, and making each type beautiful. Most items were found while
 - [ ] **Charts: replay the animation.** Charts animate once, the first time their slide comes into view (`src/deck-charts.js`). Replay it each time the slide is shown.
 - [ ] **Charts: step through the data.** Reveal a chart one series or one bar per click, like fragments.
 
-## Dark mode
+## 0.5 Dark mode
 
 - [ ] **A better light/dark.** `dark` mostly means "make the text light", and there's no real light mode. Rethink both names and what they do.
 - [ ] **`spectrum`: dark text on dark fills.** On glou-glou slide 55, the `theme-1` (blue) card keeps the dark body text, which is hard to read. Text keeps its colour on every fill for now.
 
-## Themes
+## 0.6 Themes
 
 - [ ] **Audit the base CSS and tokens for excess.** Do this before writing more themes.
 - [ ] **Detailed theming.** Two themes so far: `dark` and `signal`.
 - [ ] **Check Reveal's arrows and progress bar on each theme.** Turned on by `arrows` and `progress-bar`; only seen on content-framework.
 
-## Prompt
+## 0.7 Venge skin
+
+No tasks yet.
+
+## 0.8 Library
+
+No tasks yet.
+
+## 0.9 Prompt
 
 The longform prompt (`docs/longform-prompt.md`) is an output of this project, beside the editor and the built decks: someone pastes long writing into ChatGPT, Ollama or Claude and gets a deck that uses only our layouts and options. It should ask little of them: one short prompt, nothing to install. First test: `examples/substack-landscape/`, made from a brand-research write-up. Slides 1–17 were checked in a browser; 18–28 weren't.
 
@@ -70,10 +71,10 @@ The longform prompt (`docs/longform-prompt.md`) is an output of this project, be
 - [ ] **A slide with no headline.** The Free / Paid split states its point only in the notes.
 - [ ] **A split with an empty half.** "The liver appears in no title in the scan" is a heading alone on the left; it should be the headline above both halves.
 - [ ] **Extra front matter.** The model kept Obsidian's `date-created` and `date-modified`. Harmless, but the prompt says not to.
-- [ ] **On `split`, `##` reads barely bigger than body text.** Fix the prompt (steer splits to `#`) or the heading scale; see "Heading sizes feel off" under Slide types.
+- [ ] **On `split`, `##` reads barely bigger than body text.** Fix the prompt (steer splits to `#`) or the heading scale; see "Heading sizes feel off" under 0.4 Slide types.
 - [ ] **Test more sources and models.** One deck is not a test: try a short essay, a document with images, one with a table of numbers, and one in another language, on more than one model.
 
-## Outputs
+## 0.10 Export
 
 How a finished deck leaves the editor and reaches the people who'll see it.
 
@@ -82,3 +83,17 @@ How a finished deck leaves the editor and reaches the people who'll see it.
 - [ ] **Whole-website output.** Decide if this is still wanted.
 - [ ] **Add Reveal's speaker view.** `Note:` text is parsed but never shown. Vendor the notes plugin at Reveal 5.2.0, record its license, turn it on in `src/deck-start.js`, and document the `S` key in `docs/reference.md`.
 - [ ] **Check `scroll: true` outside the editor.** In a built deck, and when printing.
+
+## 0.11 Docs
+
+No tasks yet.
+
+## 1.0 On npm
+
+Done means a stranger can install the package and make a deck by following the README alone.
+
+- [ ] **Rewrite the README.** Thin: what it is, install, one example, a link to `docs/reference.md`.
+- [ ] **Clean the repo.** Check for secrets (in files and in git history) and remove files that aren't useful to someone using or working on the package.
+- [ ] **Delete old branches.** `grid-v1` and `new-slide-model` are merged into `main`. The remote branches `package-setup`, `simplify-base-css`, `site-options` and `slide-review-fixes` are fully in `main` too. `claude/grid-design-2afdd8` has 14 commits that never reached `main` (design notes, plus prototypes: the stack arrangement, shapes for 5, 7 and past 9, the petrus deck); check them against `notes/grid-design.md` first.
+- [ ] **Proposed: check the name.** Whether `vengeslides` is free on npm.
+- [ ] **Proposed: try it as a stranger.** `npm pack`, install the file in an empty folder, and follow the README from there.

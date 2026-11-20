@@ -2,6 +2,12 @@
 
 What changed and why, one entry per working session, newest first. Open work is in `TODO.md`.
 
+## 2026-11-20: work streams become dated releases (`editor`)
+
+- **Why:** "Where it stands" repeated what each section already says; what's useful at a glance is the order and the date.
+- **Now:** `TODO.md` is ten releases, one a week, in order: 0.3 Editor (Fri 27 Nov), 0.4 Slide types, 0.5 Dark mode, 0.6 Themes, 0.7 Venge skin, 0.8 Library, 0.9 Prompt, 0.10 Export, 0.11 Docs, 1.0 On npm (Fri 29 Jan). The table shows goal, deadline and next step. Order: the editor is under way; slide types before dark mode and themes, which build on the base CSS; the skin before the library so it gets the new look; docs and npm last.
+- **New:** 0.7 Venge skin (how Venge looks, apart from the decks), 0.8 Library (a redesign), 0.11 Docs. No tasks yet in any of them. Outputs is now 0.10 Export.
+
 ## 2026-11-20: work streams; the log moves to LOG.md (`editor`)
 
 - **Why:** `TODO.md` was grouped by when things were found (Next, Layout QA, Later), and the log was two thirds of it, so the big pieces of work were hard to see.
