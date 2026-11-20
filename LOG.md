@@ -2,6 +2,12 @@
 
 What changed and why, one entry per working session, newest first. Open work is in `TODO.md`.
 
+## 2026-11-20: Full release, the Obsidian plugin, and the layout lessons (`editor`)
+
+- **1.0 is now Full release** (Fri 5 Feb): the package on npm, and vengeslides.com, where people download whatever there is (perhaps a desktop app, such as Electron). New tasks: launch the site, decide what people download. `notes/npm-release.md` is now `notes/release.md`.
+- **0.11 Obsidian plugin** (Fri 22 Jan), with its existing plan `notes/obsidian-plugin.md`: after Export, because the plugin previews decks and needs slide types and themes settled; before Docs, so the docs cover it. Its plan estimates about 3 weeks, against a one-week slot. Docs moved to 0.12 (Fri 29 Jan).
+- **`notes/slide-layout-lessons.md`, skimmed:** §1 (alignment) and §3.1–3.11 (spacing, fitting) belong to 0.4 Slide types, §2 (theming) to 0.5 Dark mode and 0.6 Themes, §3.12 (PDF) to 0.10 Export. Reading it together is now the first task and the next step of 0.4, replacing "Go through slide-layout-lessons.md"; 0.5 and 0.6 point to their sections.
+
 ## 2026-11-20: a plan for each release (`editor`)
 
 - **Now:** every release in `TODO.md` links to its plan in `notes/`, in a Plan column and at the top of its section. 0.3 Editor has `editor-design.md` and 0.4 Slide types `grid-design.md`. The other eight are placeholders (`dark-mode`, `themes`, `venge-skin`, `library`, `prompt`, `export`, `docs`, `npm-release`): release, deadline, goal, and "not written yet". Each has a "Write the plan" task in its release.
