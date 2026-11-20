@@ -8,6 +8,13 @@ What changed and why, one entry per working session, newest first. Open work is 
 - **Later releases moved a week:** Dark mode is 0.6, through Docs at 0.13; 1.0 Full release is due Fri 12 Feb. The placeholder plans carry the new numbers and dates.
 - **Assumed:** level AA, the usual target.
 
+## 2026-11-20: export opens the print dialog (`editor`)
+
+- **Now:** the print view that export opens calls the print dialog by itself, once Reveal says the pages are laid out (`pdf-ready`) and fonts and pictures have loaded. Only the editor's `/_/deck` page with `&print-pdf` does this; a built deck's `?print-pdf` still just shows the pages.
+- **Why:** opening the view and then pressing ⌘P was one step too many.
+- **Checked:** tests, and in Chrome on the Substack deck with `print` swapped for a stub: it was called once, right after `pdf-ready`, with all 25 pages laid out.
+- **Not checked:** the real dialog and the saved PDF; charts mid-animation when the dialog opens; the print tab stays open after the dialog closes.
+
 ## 2026-11-20: PDF from the editor (`editor`)
 
 - **Now:** the editor's rail has an export tab. It saves, then opens the deck's print view in a new tab (`/_/deck?deck=…&print-pdf`, a new server address that draws the deck as its own page, like the preview); ⌘P → Save as PDF. Pulled forward from 0.11 Export because it was needed now.

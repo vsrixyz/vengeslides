@@ -109,7 +109,7 @@ Plan: [`notes/export.md`](notes/export.md) (a placeholder).
 How a finished deck leaves the editor and reaches the people who'll see it.
 
 - [ ] **Write the plan.** `notes/export.md` is a placeholder: goal, what's decided, what's left out, how it works.
-- [x] **PDF from the browser.** The editor's export tab opens `?print-pdf` in a new tab; ⌘P saves it. One page per slide, fragments not split.
+- [x] **PDF from the browser.** The editor's export tab opens `?print-pdf` in a new tab, then the print dialog. One page per slide, fragments not split.
 - [ ] **Check a printed PDF.** Not yet saved through Chrome's Print dialog and looked at: backgrounds, fonts, pictures, charts.
 - [ ] **A PDF command.** `venge pdf talk.md`, if wanted. Chrome's `--print-to-pdf` flag prints before Reveal lays out the pages, so it has to drive Chrome and wait.
 - [ ] **One HTML file.** A deck someone can open and click through without unpacking a folder. Today a build is a folder.

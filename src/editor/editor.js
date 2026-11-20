@@ -14,7 +14,7 @@ const runtime = new URL('/_/dist/', location.origin).href;
 const folder = deckPath.split('/').slice(0, -1).map(encodeURIComponent).join('/');
 const base = new URL(folder ? `/${folder}/` : '/', location.origin).href;
 
-// Export opens the deck's print view in a new tab; ⌘P saves it as a PDF.
+// Export opens the deck's print view in a new tab, and its print dialog.
 document.querySelector('.export').href = `/_/deck?deck=${encodeURIComponent(deckPath)}&print-pdf`;
 
 let preview = null;
