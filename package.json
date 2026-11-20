@@ -9,7 +9,8 @@
     "./package.json": "./package.json"
   },
   "bin": {
-    "vengeslides": "bin/vengeslides.js"
+    "vengeslides": "bin/vengeslides.js",
+    "venge": "bin/vengeslides.js"
   },
   "files": [
     "bin",

@@ -42,6 +42,8 @@ The page must be served over http(s). Browsers block `fetch()` for pages opened 
 
 ### 2. The CLI
 
+The command is `vengeslides`; `venge` is the same command with a shorter name. Installed globally (`npm install -g vengeslides`), either one runs from any folder without `npx`.
+
 ```bash
 npx vengeslides build deck.md --out public/my-talk
 ```

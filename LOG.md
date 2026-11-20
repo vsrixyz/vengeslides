@@ -2,6 +2,12 @@
 
 What changed and why, one entry per working session, newest first. Open work is in `TODO.md`.
 
+## 2026-11-20: `venge` command (`editor`)
+
+- **Now:** `package.json` lists `venge` as a second name for `bin/vengeslides.js`, so after `npm link` here (or a global install once published) `venge` and `venge edit deck.md` run from any folder. Documented in `docs/reference.md`.
+- **Why:** to open real decks, such as the Substack deck in the Obsidian vault, without typing the repo's path.
+- **Not checked:** `npm link` itself (it changes the global npm folder, so it's yours to run), and whether another package someone has installed already uses the name `venge`.
+
 ## 2026-11-20: lessons doc deleted (`editor`)
 
 - **Deleted `notes/slide-layout-lessons.md`:** what we took from it is in `TODO.md` (0.4, 0.5, 0.6, 0.10), and its citations there are gone. Its "later" items (per-font size correction, CJK fonts) are one line in 0.6 Themes. It's still in git history before this commit.
