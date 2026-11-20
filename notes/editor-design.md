@@ -35,7 +35,7 @@ The deck settings panel, the "Add slide" picker, slide-type buttons (dark, prose
 - The front matter folds open in a Deck box above the slides, and each slide is its own box (its own text field), so the cursor is always inside one slide. Separators and the blank lines around them live between boxes and are joined back exactly on save.
 - Each box has delete in its header and a + on its lower edge to add a slide after it.
 - The Deck box's header is a toolbar for the front matter: theme, accent, transition and speed, auto-advance, page numbers, arrows, progress bar, loop, scroll. Always showing; the text folds open below it. Built-in theme names come from `GET /_/themes`.
-- A toolbar under the preview edits the current slide's `.slide:` line: layout, colour, image (link or upload to `assets/`, via `POST /_/asset`), tint (only with an image), cards and spectrum (only with sections). Each button is an icon over a word.
+- A toolbar right under the slide (hidden with the markdown on M) edits the current slide's `.slide:` line: layout, colour, image (link or upload to `assets/`, via `POST /_/asset`), tint (only with an image), cards and spectrum (only with sections). Each button is an icon over a word.
 - Changing slide in the preview moves the cursor to the start of that slide's text.
 
 ## How it works

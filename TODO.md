@@ -59,10 +59,13 @@ Fixed: a finding written as a `>` quote ("No top or recent title in the scan men
 
 Newest first. What changed and why, one entry per working session.
 
-### 2026-11-20: tests get their own deck (`editor`)
+### 2026-11-20: tests get their own deck; slide toolbar under the slide (`editor`)
 
 - **Why:** the snapshot and API tests built `examples/glou-glou`, so editing an example to try something out failed the tests with no bug.
 - **Now:** they build `test/fixtures/deck.md`, a short deck written for them: one slide of each type, a vertical slide, a built-in theme, accent, Reveal options, copied and missing pictures, a CSV and a JSON chart, a background picture, `</script>` in code, notes. Its pictures are SVGs so every file is text. `examples/` is free to edit.
+- **Slide toolbar:** sits right under the slide instead of at the bottom of the window; the two are centred together. M hides it with the markdown pane, closes an open Colour or Image panel, and lets the slide take the toolbar's space. Checked in Chrome both ways.
+- **Housekeeping:** `CLAUDE.md` now asks for a status report at the start of each session and a log entry and clean tree at the end.
+- **Committed:** `notes/obsidian-plugin.md`, the strawman for an Obsidian plugin. A separate project; nothing built.
 
 ### 2026-11-19: Deck toolbar (`editor`)
 

@@ -777,6 +777,7 @@ const typing = event => event.target.closest?.('textarea, input') || event.metaK
 function toggleKey(event) {
   if (event.key !== 'm' && event.key !== 'M' || typing(event)) return;
   event.preventDefault();
+  closePanel();
   document.body.classList.toggle('source-hidden');
 }
 document.addEventListener('keydown', toggleKey);

@@ -39,13 +39,21 @@ button { font: inherit; }
 .note { flex: 1; color: #b3261e; }
 .count { font-variant-numeric: tabular-nums; }
 
-/* The preview keeps 16:9 and fits the space left. */
+/* The preview keeps 16:9 and fits the space left, with the toolbar right under it;
+   the two sit together in the middle. --tools is the toolbar's height plus the gap. */
 .stage { position: relative; flex: 1; min-height: 0; container-type: size; }
+.stage > * {
+  --tools: 68px;
+  --w: min(100cqw, (100cqh - var(--tools)) * 16 / 9);
+  --top: calc((100cqh - var(--w) * 9 / 16 - var(--tools)) / 2);
+}
 .stage iframe {
   position: absolute;
-  inset: 0;
-  margin: auto;
-  width: min(100cqw, 100cqh * 16 / 9);
+  top: var(--top);
+  left: 0;
+  right: 0;
+  margin: 0 auto;
+  width: var(--w);
   height: auto;
   aspect-ratio: 16 / 9;
   border: 1px solid var(--ed-line);
@@ -227,14 +235,22 @@ svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width:
 
 /* Toolbar: the current slide's options, under the preview. Each button is an icon over a word. */
 .toolbar {
+  position: absolute;
+  top: calc(var(--top) + var(--w) * 9 / 16 + 8px);
+  left: 50%;
+  translate: -50% 0;
   display: flex;
-  align-self: center;
   gap: 6px;
   padding: 6px;
   border-radius: 10px;
   background: var(--ed-code);
   color: var(--ed-dim);
 }
+/* M hides it with the markdown. */
+.toolbar { transition: opacity 220ms ease, visibility 220ms; }
+.source-hidden .toolbar { opacity: 0; visibility: hidden; }
+.source-hidden .stage > * { --tools: 0px; }
+@media (prefers-reduced-motion: reduce) { .toolbar { transition: none; } }
 .toolbar .group { display: flex; gap: 2px; }
 .toolbar .group + .group { padding-left: 6px; border-left: 1px solid var(--ed-card-line); }
 .toolbar [hidden] { display: none; }
