@@ -63,6 +63,17 @@ test('reading and saving round-trips the file', () => withServer('# One\n', asyn
   assert.equal(await (await fetch(`${url}/deck/pic.txt`)).text(), 'pic');
 }));
 
+test('a deck is served as its own page, for the print view', () => withServer(DECK, async ({url}) => {
+  const page = await fetch(`${url}/_/deck?deck=deck%2Ftalk.md&print-pdf`);
+  assert.equal(page.status, 200);
+  const html = await page.text();
+  assert.match(html, /<base href="\/deck\/" \/>/);
+  assert.match(html, /\/_\/dist\/deck\.js/);
+  assert.match(html, /# One/);
+  assert.equal((await fetch(`${url}/_/deck?deck=missing.md`)).status, 404);
+  assert.equal((await fetch(`${url}/_/deck?deck=..%2Foutside.md`)).status, 403);
+}));
+
 test('a file changed on disk is not overwritten', () => withServer('# One\n', async ({file, source}) => {
   const read = await fetch(source);
   fs.writeFileSync(file, '# Changed elsewhere\n');

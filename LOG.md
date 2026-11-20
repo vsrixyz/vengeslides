@@ -8,6 +8,14 @@ What changed and why, one entry per working session, newest first. Open work is 
 - **Later releases moved a week:** Dark mode is 0.6, through Docs at 0.13; 1.0 Full release is due Fri 12 Feb. The placeholder plans carry the new numbers and dates.
 - **Assumed:** level AA, the usual target.
 
+## 2026-11-20: PDF from the editor (`editor`)
+
+- **Now:** the editor's rail has an export tab. It saves, then opens the deck's print view in a new tab (`/_/deck?deck=…&print-pdf`, a new server address that draws the deck as its own page, like the preview); ⌘P → Save as PDF. Pulled forward from 0.11 Export because it was needed now.
+- **Fixed for printing:** the deck was pinned to the window (`position: fixed`), so only one page printed; in print view it's now in the page's flow. Each slide measured a pixel over 1080 and got two pages; `pdfMaxPagesPerSlide: 1` and `pdfSeparateFragments: false` are now defaults. Built decks get both fixes too.
+- **Why `editor.html?…?print-pdf` failed:** it's the editor, not a deck; the preview frame has no address of its own.
+- **Checked:** tests (a new one for `/_/deck`), and in Chrome on the Substack deck: export opens a new tab with 25 pages, each 1079px (Reveal's page height), slides laid out right.
+- **Not checked:** a PDF actually saved from Chrome's Print dialog; a deck with pictures or charts; browsers other than Chrome.
+
 ## 2026-11-20: `venge` command (`editor`)
 
 - **Now:** `package.json` lists `venge` as a second name for `bin/vengeslides.js`, so after `npm link` here (or a global install once published) `venge` and `venge edit deck.md` run from any folder. Documented in `docs/reference.md`.

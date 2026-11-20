@@ -1431,6 +1431,10 @@ const Rs={id:"highlight",HIGHLIGHT_STEP_DELIMITER:"|",HIGHLIGHT_LINE_DELIMITER:"
 
         embedded: true,
 
+        // Print view: one page per slide, fragments shown, not split.
+        pdfMaxPagesPerSlide: 1,
+        pdfSeparateFragments: false,
+
         // The deck's front matter: page-numbering, transition, arrows and so on.
         ...options
       });

@@ -8,6 +8,10 @@ body { margin: 0; }
   width: auto;
   height: auto;
 }
+/* Print view (?print-pdf): the page runs as long as its slides. */
+html.reveal-print .reveal {
+  position: static;
+}
 
 /* Hide slides until deck-chrome.js has built them. */
 .reveal .slides {

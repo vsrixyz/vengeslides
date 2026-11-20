@@ -12,7 +12,7 @@ Open work, as releases: one per week, in this order. What's done goes in `LOG.md
 | [0.8 Venge skin](#08-venge-skin) | Venge itself (editor, library, sidebar) has its own look, apart from the decks | Fri 1 Jan | [venge-skin.md](notes/venge-skin.md) (to write) | Write the plan |
 | [0.9 Library](#09-library) | A redesigned library for finding and opening decks | Fri 8 Jan | [library.md](notes/library.md) (to write) | Write the plan |
 | [0.10 Prompt](#010-prompt) | One short prompt turns any markdown into a deck | Fri 15 Jan | [prompt.md](notes/prompt.md) (to write) | Check slides 18–28 of substack-landscape |
-| [0.11 Export](#011-export) | PDF, one HTML file, an easy click-through | Fri 22 Jan | [export.md](notes/export.md) (to write) | Decide the single-file output |
+| [0.11 Export](#011-export) | PDF, one HTML file, an easy click-through | Fri 22 Jan | [export.md](notes/export.md) (to write) | Check a printed PDF |
 | [0.12 Obsidian plugin](#012-obsidian-plugin) | A note in Obsidian previews and presents as a deck | Fri 29 Jan | [obsidian-plugin.md](notes/obsidian-plugin.md) | Settle its open questions |
 | [0.13 Docs](#013-docs) | Crafted documentation for people writing decks and themes | Fri 5 Feb | [docs.md](notes/docs.md) (to write) | Write the plan |
 | [1.0 Full release](#10-full-release) | Venge is public: on npm, and at vengeslides.com to download | Fri 12 Feb | [release.md](notes/release.md) (to write) | Write the plan |
@@ -109,7 +109,9 @@ Plan: [`notes/export.md`](notes/export.md) (a placeholder).
 How a finished deck leaves the editor and reaches the people who'll see it.
 
 - [ ] **Write the plan.** `notes/export.md` is a placeholder: goal, what's decided, what's left out, how it works.
-- [ ] **PDF output.** There's no command for it yet. Capture each slide's screen layout, not a print reflow. Checklist: one page per slide (`pdfMaxPagesPerSlide: 1`), fragments not split into extra pages (`pdfSeparateFragments: false`), backgrounds printed (`print-color-adjust: exact`), fonts and pictures loaded first.
+- [x] **PDF from the browser.** The editor's export tab opens `?print-pdf` in a new tab; ⌘P saves it. One page per slide, fragments not split.
+- [ ] **Check a printed PDF.** Not yet saved through Chrome's Print dialog and looked at: backgrounds, fonts, pictures, charts.
+- [ ] **A PDF command.** `venge pdf talk.md`, if wanted. Chrome's `--print-to-pdf` flag prints before Reveal lays out the pages, so it has to drive Chrome and wait.
 - [ ] **One HTML file.** A deck someone can open and click through without unpacking a folder. Today a build is a folder.
 - [ ] **Whole-website output.** Decide if this is still wanted.
 - [ ] **Add Reveal's speaker view.** `Note:` text is parsed but never shown. Vendor the notes plugin at Reveal 5.2.0, record its license, turn it on in `src/deck-start.js`, and document the `S` key in `docs/reference.md`.

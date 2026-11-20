@@ -14,6 +14,9 @@ const runtime = new URL('/_/dist/', location.origin).href;
 const folder = deckPath.split('/').slice(0, -1).map(encodeURIComponent).join('/');
 const base = new URL(folder ? `/${folder}/` : '/', location.origin).href;
 
+// Export opens the deck's print view in a new tab; ⌘P saves it as a PDF.
+document.querySelector('.export').href = `/_/deck?deck=${encodeURIComponent(deckPath)}&print-pdf`;
+
 let preview = null;
 let timer = null;
 let etag = null;
@@ -742,18 +745,19 @@ async function save() {
   saving = false;
 }
 
-// Going back to the library saves first, so the last few keystrokes aren't lost.
-document.querySelector('.rail a[href]').addEventListener('click', async event => {
+// The library and export tabs save first, so the last few keystrokes aren't lost.
+document.querySelectorAll('.rail a[href]').forEach(link => link.addEventListener('click', async event => {
   if (!timer && !saving) return;
   event.preventDefault();
-  const href = event.currentTarget.href;
   if (timer) unsaved = true;
   clearTimeout(timer);
   timer = null;
   while (saving) await new Promise(resolve => setTimeout(resolve, 50));
   await save();
-  if (!problems.save) location.href = href;
-});
+  if (problems.save) return;
+  if (link.target) window.open(link.href, link.target);
+  else location.href = link.href;
+}));
 
 function changed() {
   clearTimeout(timer);
