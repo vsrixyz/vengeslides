@@ -1,6 +1,6 @@
 # Export: plan
 
-Release 0.10, due Fri 15 Jan. Open tasks are in `TODO.md`.
+Release 0.11, due Fri 22 Jan. Open tasks are in `TODO.md`.
 
 Status: placeholder. The plan isn't written yet.
 

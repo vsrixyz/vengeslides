@@ -2,6 +2,12 @@
 
 What changed and why, one entry per working session, newest first. Open work is in `TODO.md`.
 
+## 2026-11-20: 0.5 Accessibility (`editor`)
+
+- **New release 0.5 Accessibility** (Fri 11 Dec): decks meet WCAG 2.2 AA. After Slide types, which settles the markup; before Dark mode and Themes, which have to meet its contrast rules. Placeholder plan `notes/accessibility.md`; tasks: write the plan, audit a built deck (contrast, keyboard, screen reader, alt text, reduced motion, language, heading order).
+- **Later releases moved a week:** Dark mode is 0.6, through Docs at 0.13; 1.0 Full release is due Fri 12 Feb. The placeholder plans carry the new numbers and dates.
+- **Assumed:** level AA, the usual target.
+
 ## 2026-11-20: `venge` command (`editor`)
 
 - **Now:** `package.json` lists `venge` as a second name for `bin/vengeslides.js`, so after `npm link` here (or a global install once published) `venge` and `venge edit deck.md` run from any folder. Documented in `docs/reference.md`.

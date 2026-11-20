@@ -6,15 +6,16 @@ Open work, as releases: one per week, in this order. What's done goes in `LOG.md
 | --- | --- | --- | --- | --- |
 | [0.3 Editor](#03-editor) | Writing a deck in the browser feels easy | Fri 27 Nov | [editor-design.md](notes/editor-design.md) | "Changed on disk" loses typing |
 | [0.4 Slide types](#04-slide-types) | A few slide types, each one beautiful | Fri 4 Dec | [grid-design.md](notes/grid-design.md) | The eyebrow and the content |
-| [0.5 Dark mode](#05-dark-mode) | Light and dark that really work | Fri 11 Dec | [dark-mode.md](notes/dark-mode.md) (to write) | Decide what light and dark mean |
-| [0.6 Themes](#06-themes) | Real themes on a small, clean base | Fri 18 Dec | [themes.md](notes/themes.md) (to write) | Audit the base CSS and tokens |
-| [0.7 Venge skin](#07-venge-skin) | Venge itself (editor, library, sidebar) has its own look, apart from the decks | Fri 25 Dec | [venge-skin.md](notes/venge-skin.md) (to write) | Write the plan |
-| [0.8 Library](#08-library) | A redesigned library for finding and opening decks | Fri 1 Jan | [library.md](notes/library.md) (to write) | Write the plan |
-| [0.9 Prompt](#09-prompt) | One short prompt turns any markdown into a deck | Fri 8 Jan | [prompt.md](notes/prompt.md) (to write) | Check slides 18–28 of substack-landscape |
-| [0.10 Export](#010-export) | PDF, one HTML file, an easy click-through | Fri 15 Jan | [export.md](notes/export.md) (to write) | Decide the single-file output |
-| [0.11 Obsidian plugin](#011-obsidian-plugin) | A note in Obsidian previews and presents as a deck | Fri 22 Jan | [obsidian-plugin.md](notes/obsidian-plugin.md) | Settle its open questions |
-| [0.12 Docs](#012-docs) | Crafted documentation for people writing decks and themes | Fri 29 Jan | [docs.md](notes/docs.md) (to write) | Write the plan |
-| [1.0 Full release](#10-full-release) | Venge is public: on npm, and at vengeslides.com to download | Fri 5 Feb | [release.md](notes/release.md) (to write) | Write the plan |
+| [0.5 Accessibility](#05-accessibility) | Decks meet WCAG 2.2 AA | Fri 11 Dec | [accessibility.md](notes/accessibility.md) (to write) | Write the plan |
+| [0.6 Dark mode](#06-dark-mode) | Light and dark that really work | Fri 18 Dec | [dark-mode.md](notes/dark-mode.md) (to write) | Decide what light and dark mean |
+| [0.7 Themes](#07-themes) | Real themes on a small, clean base | Fri 25 Dec | [themes.md](notes/themes.md) (to write) | Audit the base CSS and tokens |
+| [0.8 Venge skin](#08-venge-skin) | Venge itself (editor, library, sidebar) has its own look, apart from the decks | Fri 1 Jan | [venge-skin.md](notes/venge-skin.md) (to write) | Write the plan |
+| [0.9 Library](#09-library) | A redesigned library for finding and opening decks | Fri 8 Jan | [library.md](notes/library.md) (to write) | Write the plan |
+| [0.10 Prompt](#010-prompt) | One short prompt turns any markdown into a deck | Fri 15 Jan | [prompt.md](notes/prompt.md) (to write) | Check slides 18–28 of substack-landscape |
+| [0.11 Export](#011-export) | PDF, one HTML file, an easy click-through | Fri 22 Jan | [export.md](notes/export.md) (to write) | Decide the single-file output |
+| [0.12 Obsidian plugin](#012-obsidian-plugin) | A note in Obsidian previews and presents as a deck | Fri 29 Jan | [obsidian-plugin.md](notes/obsidian-plugin.md) | Settle its open questions |
+| [0.13 Docs](#013-docs) | Crafted documentation for people writing decks and themes | Fri 5 Feb | [docs.md](notes/docs.md) (to write) | Write the plan |
+| [1.0 Full release](#10-full-release) | Venge is public: on npm, and at vengeslides.com to download | Fri 12 Feb | [release.md](notes/release.md) (to write) | Write the plan |
 
 ## 0.3 Editor
 
@@ -46,7 +47,16 @@ What Venge can make, and making each type beautiful. Most items were found while
 - [ ] **Charts: replay the animation.** Charts animate once, the first time their slide comes into view (`src/deck-charts.js`). Replay it each time the slide is shown.
 - [ ] **Charts: step through the data.** Reveal a chart one series or one bar per click, like fragments.
 
-## 0.5 Dark mode
+## 0.5 Accessibility
+
+Plan: [`notes/accessibility.md`](notes/accessibility.md) (a placeholder).
+
+The decks people present and share meet WCAG 2.2 level AA. After Slide types, which settles the markup; before Dark mode and Themes, which have to meet its contrast rules.
+
+- [ ] **Write the plan.** `notes/accessibility.md` is a placeholder: goal, what's decided, what's left out, how it works.
+- [ ] **Audit a built deck against WCAG 2.2 AA.** Glou-glou and the test deck, by hand and with an automated checker. At least: text contrast on every background and fill, keyboard navigation, what a screen reader announces per slide, alt text on pictures and charts, reduced motion for transitions and auto-advance, the page language, and heading order.
+
+## 0.6 Dark mode
 
 Plan: [`notes/dark-mode.md`](notes/dark-mode.md) (a placeholder).
 
@@ -54,7 +64,7 @@ Plan: [`notes/dark-mode.md`](notes/dark-mode.md) (a placeholder).
 - [ ] **A better light/dark.** `dark` mostly means "make the text light", and there's no real light mode. Rethink both names and what they do. Approach: pick light or dark text from what's behind it, and give image backgrounds a tone, instead of marking slides `dark` by hand.
 - [ ] **`spectrum`: dark text on dark fills.** On glou-glou slide 55, the `theme-1` (blue) card keeps the dark body text, which is hard to read. Text keeps its colour on every fill for now.
 
-## 0.6 Themes
+## 0.7 Themes
 
 Plan: [`notes/themes.md`](notes/themes.md) (a placeholder).
 
@@ -65,19 +75,19 @@ Plan: [`notes/themes.md`](notes/themes.md) (a placeholder).
 - [ ] **Detailed theming.** Two themes so far: `dark` and `signal`.
 - [ ] **Check Reveal's arrows and progress bar on each theme.** Turned on by `arrows` and `progress-bar`; only seen on content-framework.
 
-## 0.7 Venge skin
+## 0.8 Venge skin
 
 Plan: [`notes/venge-skin.md`](notes/venge-skin.md) (a placeholder).
 
 - [ ] **Write the plan.** `notes/venge-skin.md` is a placeholder: goal, what's decided, what's left out, how it works.
 
-## 0.8 Library
+## 0.9 Library
 
 Plan: [`notes/library.md`](notes/library.md) (a placeholder).
 
 - [ ] **Write the plan.** `notes/library.md` is a placeholder: goal, what's decided, what's left out, how it works.
 
-## 0.9 Prompt
+## 0.10 Prompt
 
 Plan: [`notes/prompt.md`](notes/prompt.md) (a placeholder).
 
@@ -92,7 +102,7 @@ The longform prompt (`docs/longform-prompt.md`) is an output of this project, be
 - [ ] **On `split`, `##` reads barely bigger than body text.** Fix the prompt (steer splits to `#`) or the heading scale; see "Heading sizes feel off" under 0.4 Slide types.
 - [ ] **Test more sources and models.** One deck is not a test: try a short essay, a document with images, one with a table of numbers, and one in another language, on more than one model.
 
-## 0.10 Export
+## 0.11 Export
 
 Plan: [`notes/export.md`](notes/export.md) (a placeholder).
 
@@ -105,7 +115,7 @@ How a finished deck leaves the editor and reaches the people who'll see it.
 - [ ] **Add Reveal's speaker view.** `Note:` text is parsed but never shown. Vendor the notes plugin at Reveal 5.2.0, record its license, turn it on in `src/deck-start.js`, and document the `S` key in `docs/reference.md`.
 - [ ] **Check `scroll: true` outside the editor.** In a built deck, and when printing.
 
-## 0.11 Obsidian plugin
+## 0.12 Obsidian plugin
 
 Plan: [`notes/obsidian-plugin.md`](notes/obsidian-plugin.md). A separate repo; a few changes land here in `src/`. The plan estimates about 3 weeks of work, then Obsidian's review queue, so one week covers a first part.
 
@@ -113,7 +123,7 @@ Plan: [`notes/obsidian-plugin.md`](notes/obsidian-plugin.md). A separate repo; a
 - [ ] **The spike (day 1).** The four questions in the plan: the sandboxed frame loads `deck.js` and vault images, Reveal's messages reach the pane, full screen works, and how long a re-render takes.
 - [ ] **Build it as the plan says.** Then Obsidian's community review.
 
-## 0.12 Docs
+## 0.13 Docs
 
 Plan: [`notes/docs.md`](notes/docs.md) (a placeholder).
 

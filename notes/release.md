@@ -1,6 +1,6 @@
 # Full release: plan
 
-Release 1.0, due Fri 5 Feb. Open tasks are in `TODO.md`.
+Release 1.0, due Fri 12 Feb. Open tasks are in `TODO.md`.
 
 Status: placeholder. The plan isn't written yet.
 

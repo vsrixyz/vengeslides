@@ -1,6 +1,6 @@
 # Prompt: plan
 
-Release 0.9, due Fri 8 Jan. Open tasks are in `TODO.md`.
+Release 0.10, due Fri 15 Jan. Open tasks are in `TODO.md`.
 
 Status: placeholder. The plan isn't written yet.
 
