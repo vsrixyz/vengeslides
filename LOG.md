@@ -2,6 +2,10 @@
 
 What changed and why, one entry per working session, newest first. Open work is in `TODO.md`.
 
+## 2026-11-20: lessons doc deleted (`editor`)
+
+- **Deleted `notes/slide-layout-lessons.md`:** what we took from it is in `TODO.md` (0.4, 0.5, 0.6, 0.10), and its citations there are gone. Its "later" items (per-font size correction, CJK fonts) are one line in 0.6 Themes. It's still in git history before this commit.
+
 ## 2026-11-20: read the slide layout lessons (`editor`)
 
 - **Read together**, as advice rather than rules. What we took went into `TODO.md`: "Spacing that means what it says" (new, 0.4), notes on "One way to fit content" and "The eyebrow and the content" (0.4), "A better light/dark" (0.5), "Token rules for themes" (new, 0.6) and "PDF output" (0.10). The reading task is done; 0.4's next step is the eyebrow again.

@@ -33,14 +33,14 @@ Plan: [`notes/grid-design.md`](notes/grid-design.md).
 
 What Venge can make, and making each type beautiful. Most items were found while checking the example decks.
 
-- [ ] **Spacing that means what it says.** Trim text boxes to cap height and baseline (`text-box`, one CSS line in Chrome), so a gap is the visible gap in any font. Then space only between neighbours: a smaller gap within a run of paragraphs, a bigger one after a heading, each gap owned by one element. From `notes/slide-layout-lessons.md` §1.9, §3.1–3.4.
-- [ ] **The eyebrow and the content.** Above a left-aligned heading it now sits in the text. Everywhere else it is top centre, outside the layout, and content starts just under it, so pictures nearly touch it and `bleed` runs under it. Options: push the content down on slides with an eyebrow, or move it to a footer. Not rechecked since the eyebrow became a marked line. The lessons' answer, a fixed header, body and footer on every slide (§1.3–1.4), is a business-slide house style; solve it on these slides instead.
+- [ ] **Spacing that means what it says.** Trim text boxes to cap height and baseline (`text-box`, one CSS line in Chrome), so a gap is the visible gap in any font. Then space only between neighbours: a smaller gap within a run of paragraphs, a bigger one after a heading, each gap owned by one element.
+- [ ] **The eyebrow and the content.** Above a left-aligned heading it now sits in the text. Everywhere else it is top centre, outside the layout, and content starts just under it, so pictures nearly touch it and `bleed` runs under it. Options: push the content down on slides with an eyebrow, or move it to a footer. Not rechecked since the eyebrow became a marked line. A fixed header, body and footer on every slide is a business-slide house style, not ours; solve it on these slides instead.
 - [ ] **Sections: the title should sit higher.** The title and the sections are centred together, so with one row of cards the title floats in the middle of the slide. Wanted: the title near the top.
 - [ ] **Heading sizes feel off; `#` should be bigger.** Outside headline slides, `#` is `--deck-text-heading` (56px), so a `#` title over sections looks no bigger than a prose heading. Check the whole heading scale across layouts.
 - [ ] **Cards run almost to the slide edges?** About 40px from each side, where other layouts keep `--deck-inset-x` (128px). Found on the old `cards` layout; not rechecked on sections with `cards`.
 - [ ] **Bug: on `split`, per-picture captions overflow.** Two pictures with their own captions in one half share its height without counting the captions, so the last caption runs off the bottom (`examples/focus-mode`, "Decisions, decisions").
 - [ ] **Bug: `data-count` counts tiles, not pictures.** With one caption per picture, `deck-pictures` gets the number of tiles. The docs say it's the number of pictures. They differ when one captioned paragraph holds several pictures.
-- [ ] **One way to fit content.** Today "too much on the slide" is handled six ways: the text shrink on sections, the picture cap on sections, the CSS height cap on picture groups, text that scales with cell width, the 9–10 "dense" step, and the `r-fit-text` box fit, each with its own numbers. Think through one fit step that every layout uses. Lesson (§3.7–3.8): one scale factor for text sizes and gaps together, the same for side-by-side cells, with a floor. Past the floor, the build command may warn; the slide never does (§3.9).
+- [ ] **One way to fit content.** Today "too much on the slide" is handled six ways: the text shrink on sections, the picture cap on sections, the CSS height cap on picture groups, text that scales with cell width, the 9–10 "dense" step, and the `r-fit-text` box fit, each with its own numbers. Think through one fit step that every layout uses. Approach: one scale factor for text sizes and gaps together, the same for side-by-side cells, with a floor. Past the floor, the build command may warn; the slide never does.
 - [ ] **Layout names clash.** The `image` layout clashes with "image" (anything not text), and the `sections` layout and `deck-section` clash with "cluster". Pick new names.
 - [ ] **Prose stretches to its content.** Instead of scrolling inside the frame, a prose slide grows as tall as its text.
 - [ ] **Charts: replay the animation.** Charts animate once, the first time their slide comes into view (`src/deck-charts.js`). Replay it each time the slide is shown.
@@ -48,19 +48,20 @@ What Venge can make, and making each type beautiful. Most items were found while
 
 ## 0.5 Dark mode
 
-Plan: [`notes/dark-mode.md`](notes/dark-mode.md) (a placeholder). Background: `notes/slide-layout-lessons.md` §2.3–2.4 (light and dark pairs, picked by each background).
+Plan: [`notes/dark-mode.md`](notes/dark-mode.md) (a placeholder).
 
 - [ ] **Write the plan.** `notes/dark-mode.md` is a placeholder: goal, what's decided, what's left out, how it works.
-- [ ] **A better light/dark.** `dark` mostly means "make the text light", and there's no real light mode. Rethink both names and what they do. Lesson (§2.3–2.4): pick light or dark text from what's behind it, and give image backgrounds a tone, instead of marking slides `dark` by hand.
+- [ ] **A better light/dark.** `dark` mostly means "make the text light", and there's no real light mode. Rethink both names and what they do. Approach: pick light or dark text from what's behind it, and give image backgrounds a tone, instead of marking slides `dark` by hand.
 - [ ] **`spectrum`: dark text on dark fills.** On glou-glou slide 55, the `theme-1` (blue) card keeps the dark body text, which is hard to read. Text keeps its colour on every fill for now.
 
 ## 0.6 Themes
 
-Plan: [`notes/themes.md`](notes/themes.md) (a placeholder). Background: `notes/slide-layout-lessons.md` §2 (colour roles, layering, how many tokens).
+Plan: [`notes/themes.md`](notes/themes.md) (a placeholder).
 
 - [ ] **Write the plan.** `notes/themes.md` is a placeholder: goal, what's decided, what's left out, how it works.
 - [ ] **Audit the base CSS and tokens for excess.** Do this before writing more themes.
-- [ ] **Token rules for themes.** A theme stores only what differs from the base; a token is added only when a second theme needs a different value; an unknown token or a typo in a theme fails loudly. From §2.7 of the lessons.
+- [ ] **Token rules for themes.** A theme stores only what differs from the base; a token is added only when a second theme needs a different value; an unknown token or a typo in a theme fails loudly.
+- [ ] **Later: fonts.** A size correction per font (`size-adjust`), once themes use fonts of different widths; fallback fonts for other scripts, including CJK, once decks come in other languages.
 - [ ] **Detailed theming.** Two themes so far: `dark` and `signal`.
 - [ ] **Check Reveal's arrows and progress bar on each theme.** Turned on by `arrows` and `progress-bar`; only seen on content-framework.
 
@@ -98,7 +99,7 @@ Plan: [`notes/export.md`](notes/export.md) (a placeholder).
 How a finished deck leaves the editor and reaches the people who'll see it.
 
 - [ ] **Write the plan.** `notes/export.md` is a placeholder: goal, what's decided, what's left out, how it works.
-- [ ] **PDF output.** There's no command for it yet. See `notes/slide-layout-lessons.md` §3.12: one page per slide, captured from the screen layout. Its checklist: one page per slide (`pdfMaxPagesPerSlide: 1`), fragments not split into extra pages (`pdfSeparateFragments: false`), backgrounds printed (`print-color-adjust: exact`), fonts and pictures loaded first.
+- [ ] **PDF output.** There's no command for it yet. Capture each slide's screen layout, not a print reflow. Checklist: one page per slide (`pdfMaxPagesPerSlide: 1`), fragments not split into extra pages (`pdfSeparateFragments: false`), backgrounds printed (`print-color-adjust: exact`), fonts and pictures loaded first.
 - [ ] **One HTML file.** A deck someone can open and click through without unpacking a folder. Today a build is a folder.
 - [ ] **Whole-website output.** Decide if this is still wanted.
 - [ ] **Add Reveal's speaker view.** `Note:` text is parsed but never shown. Vendor the notes plugin at Reveal 5.2.0, record its license, turn it on in `src/deck-start.js`, and document the `S` key in `docs/reference.md`.
