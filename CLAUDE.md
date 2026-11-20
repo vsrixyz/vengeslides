@@ -6,7 +6,7 @@ A simple way to make good-looking slide presentations by writing markdown. You t
 
 Tooling may exist underneath, but the person using it shouldn't feel it. It's built on Reveal.js, vendored and pinned: use what Reveal already does (navigation, fragments, speaker notes, print) before writing our own, and never patch files in `vendor/`.
 
-`TODO.md` is the list of planned work. `notes/` is the design notes, and `docs/reference.md` is the reference for users and theme authors.
+`TODO.md` is the open work, grouped into work streams with a table at the top. `LOG.md` is what changed, one entry per session. `notes/` is the design notes, and `docs/reference.md` is the reference for users and theme authors.
 
 ## Principles of Good Design
 
@@ -19,9 +19,9 @@ Tooling may exist underneath, but the person using it shouldn't feel it. It's bu
 
 ## Each session
 
-- **Start with a status report.** Before any work: the branch, whether the working tree is clean, the last few commits, the newest `TODO.md` log entry and the open items under "Next". Then say how they stand against the goals above, in plain words: what moves which goal forward, and what's still missing.
-- **Keep the goals in view.** When a piece of work starts, say which goal it serves. If it serves none, say so before building it.
-- **End clean.** Add a dated entry to the log in `TODO.md` (what changed, why, what was checked and what wasn't), then commit so `git status` shows nothing. If something is left half-done, it gets a line in `TODO.md` rather than sitting uncommitted.
+- **Start with a status report.** Before any work: the branch, whether the working tree is clean, the last few commits, the newest `LOG.md` entry and the work-stream table in `TODO.md`. Then say how they stand against the goals above, in plain words: what moves which goal forward, and what's still missing.
+- **Keep the goals in view.** When a piece of work starts, say which work stream it belongs to. If it fits none, say so before building it.
+- **End clean.** Add a dated entry to `LOG.md` (what changed, why, what was checked and what wasn't), tick off or update items in `TODO.md` and its table, then commit so `git status` shows nothing. If something is left half-done, it gets a line in `TODO.md` rather than sitting uncommitted.
 
 ## How to work
 
@@ -30,7 +30,7 @@ Tooling may exist underneath, but the person using it shouldn't feel it. It's bu
 - **Answer the general question.** A named tool is usually an example of a category: "Hugo or Astro" means "any static site builder".
 - **Don't assume features or needs.** If it wasn't asked for, leave it out and say so.
 - **Stop when the task is done.** Report what changed and what's unverified, then stop. No "next steps" or "could also" lists.
-- **Note real problems once.** A real bug found in passing gets one line in `TODO.md`. Don't fix it or raise it again.
+- **Note real problems once.** A real bug found in passing gets one line in `TODO.md`, under its work stream. Don't fix it or raise it again.
 - **When in doubt, ask.** Ask before a design choice that is the person's to make. Explain the options in plain words with concrete examples (a file tree, a command), not abstract labels.
 - **Never make a brittle choice.** In the tooling, fail loudly with a clear message instead of guessing. (For people writing decks, see "Never block, never scold".)
 - **Commands must run as written.** Use real paths, never placeholders like `path/to/deck.md`. Keep them short; if a command is long, add an `npm run` script.

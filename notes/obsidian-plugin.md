@@ -184,7 +184,7 @@ vault/
 3. **Resource URLs are Obsidian internals.** `getResourcePath()` returns `app://<id>/<absolute path>?<mtime>` on desktop and a `capacitor://` URL on mobile. `renderDeck` joins `runtime + 'deck.css'`, so strip the query from the folder URL. Check Windows paths (drive letters, backslashes) and folders with spaces.
 4. **Sandboxed frame loading `app://` files.** Expected to work (plain `<script src>` and `<link>` don't need CORS), but unverified. If it fails, fall back to inline scripts and measure the per-keystroke cost.
 5. **Re-render cost.** Each re-render starts Reveal, marked and highlight.js again, plus charts. Fine for 13 slides in the browser editor; unmeasured for glou-glou's 81 slides and 14 charts inside Obsidian.
-6. **`---` means two things.** In Obsidian it's a horizontal rule; here it splits slides. Same as Advanced Slides, and fine, but a non-deck note opened in the preview becomes "slides" too.
+6. **`---` means two things.** In Obsidian it's a horizontal rule; here it splits slides. Same as Advanced Slides. Any note can be previewed (decided), so a plain note shows as slides split at its rules; that's expected, not a bug.
 7. **`--` under a line of text** is a heading in Obsidian's reading view (setext `##`). Only cosmetic, since our separators need blank lines around them.
 8. **Mobile.** iPhone has no element fullscreen; iPad and Android do. Ship `isDesktopOnly: true` until it's tried, or test on all three.
 9. **Plugin review rules.** No `innerHTML` (the editor uses it for icons; use `createEl` and `setIcon`), use `this.app` not the global `app`, register every listener with `registerEvent` / `registerDomEvent`, don't detach panes on unload, command ids without the plugin name, no default hotkeys, CSS scoped to our classes.
@@ -213,8 +213,7 @@ If 1 fails, decide between inline scripts and a same-origin frame (and say what 
 
 Each is the user's call. One at a time.
 
-Decided 2026-11-19: the plugin lives in a separate repo (see "Files"). Obsidian's links work in the CLI too (see "Links"). Decided 2026-11-20: front matter reads block lists and ignores keys we don't use (see "Changes to the core").
+Decided 2026-11-19: the plugin lives in a separate repo (see "Files"). Obsidian's links work in the CLI too (see "Links"). Decided 2026-11-20: front matter reads block lists and ignores keys we don't use (see "Changes to the core"). Any note can be previewed; no front matter flag marks a deck.
 
-4. **Which notes are decks.** Any note can be previewed, or only notes that say so in front matter.
 5. **Preview follows the cursor.** Moving the cursor in the note moves the preview to that slide, as the browser editor does. Or the preview only follows its own arrow keys.
 6. **Desktop only for v1.**
