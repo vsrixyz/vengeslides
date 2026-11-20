@@ -172,7 +172,7 @@ Reveal's keys work: arrows or space to move, F for full screen. Also:
 
 ### PDF
 
-Add `?print-pdf` to a deck's address (`index.html?print-pdf` for a built deck) and Reveal lays out every slide as its own page, one slide tall, with fragments shown. In Chrome, print it (⌘P) and choose Save as PDF. In the editor, the export tab saves, opens this view in a new tab and, once the pages are laid out, opens Chrome's print dialog.
+Add `?print-pdf` to a deck's address (`index.html?print-pdf` for a built deck) and Reveal lays out every slide as its own page, one slide tall, with fragments shown. In Chrome, print it (⌘P) and choose Save as PDF. In the editor, the export tab saves, opens this view in a new tab and, once the pages are laid out, opens Chrome's print dialog. Before the dialog, photos larger than 2880×1620 are shrunk for the PDF (JPEG quality 0.8), so a deck of camera photos stays small enough to email; your files aren't changed, and photos from other sites print as they are.
 
 ## Slide types
 

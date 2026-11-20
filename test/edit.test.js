@@ -70,8 +70,9 @@ test('a deck is served as its own page, for the print view', () => withServer(DE
   assert.match(html, /<base href="\/deck\/" \/>/);
   assert.match(html, /\/_\/dist\/deck\.js/);
   assert.match(html, /# One/);
-  assert.match(html, /'pdf-ready'/);
-  assert.doesNotMatch(await (await fetch(`${url}/_/deck?deck=deck%2Ftalk.md`)).text(), /'pdf-ready'/);
+  assert.match(html, /src="\/_\/src\/editor\/print\.js"/);
+  assert.doesNotMatch(await (await fetch(`${url}/_/deck?deck=deck%2Ftalk.md`)).text(), /print\.js/);
+  assert.equal((await fetch(`${url}/_/src/editor/print.js`)).status, 200);
   assert.equal((await fetch(`${url}/_/deck?deck=missing.md`)).status, 404);
   assert.equal((await fetch(`${url}/_/deck?deck=..%2Foutside.md`)).status, 403);
 }));

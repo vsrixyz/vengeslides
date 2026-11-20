@@ -13,6 +13,15 @@ What changed and why, one entry per working session, newest first. Open work is 
 - **Later releases moved a week:** Dark mode is 0.6, through Docs at 0.13; 1.0 Full release is due Fri 12 Feb. The placeholder plans carry the new numbers and dates.
 - **Assumed:** level AA, the usual target.
 
+## 2026-11-20: smaller PDFs: photos shrunk in the print view (`editor`)
+
+- **Now:** before the print dialog, the editor's print view draws each photo larger than 2880×1620 onto a canvas at that size (JPEG quality 0.8; non-JPEG as PNG) and swaps it in. A copy that isn't smaller keeps the original; a photo on several slides shares one copy. Files on disk are untouched. The script moved to `src/editor/print.js`.
+- **Why:** the content framework PDF was 31.5 MB, nearly all camera-size photos: too big to email, slow to preview. Shrinking at build time was the first choice, to keep originals, but Node needs an image library for it; the browser can already do it, so PDF only for now.
+- **Size picked from measurements** on the 11 photos (30.4 MB): 3840 q0.85 → 19.6 MB, 2880 q0.8 → 10.7 MB, 1920 → 5.8 MB. 2880 stays sharp full screen on a laptop.
+- **Checked:** tests; headless Chrome with an empty cache: PDF 12.1 MB (was 31.5), 35 pages, photos and tints in, slide 9 still fits, `print()` 1.3 s after opening.
+- **Correction:** the earlier note that headless Chrome leaves out background photos was wrong; my test server ran in a copy of the deck with no `assets/`.
+- **Not checked:** the real dialog with this change; how sharp the photos look on a 4K display.
+
 ## 2026-11-20: print fits slides at page size (`editor`)
 
 - **Fixed:** in print view, the text fit on sections slides (`fitSlide` in `src/deck-chrome.js`) ran before Reveal moved the slides into their pages, so it measured them at the window's size. A wide window gave too little shrinking and the slide ran off the page (content framework slide 9 lost its last lines); a small window gave too much. Every slide is now fitted again on `pdf-ready`.
