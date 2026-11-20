@@ -27,6 +27,8 @@ Plan: [`notes/editor-design.md`](notes/editor-design.md).
 - [ ] **Bug: the servers don't pick up `lib/` changes.** `scripts/dev.js` rebuilds `dist/` when `src/` or `vendor/` changes, but `lib/render.js` and the front matter reader (`src/deck-config.js`) are loaded once at start. A new front matter option does nothing until `npm run dev` is restarted, and nothing says so. The editor's server (`npm run venge`) has the same problem with `lib/edit.js` and `lib/library.js`: a server started before the upload code refused uploads with a bare 403.
 - [ ] **Make slide and cluster options easier to add.** They are HTML comments (`<!-- .slide: class="dark" -->`, `<!-- .cluster: class="stack" -->`), and one slip, such as a missing colon, quietly does nothing. How is not decided.
 - [ ] **Some WYSIWYG editing.**
+- [ ] **Uploaded images: easier to delete.**
+- [ ] **Uploaded images: browse ones already uploaded,** to pick one again.
 
 ## 0.4 Slide types
 
@@ -43,7 +45,7 @@ What Venge can make, and making each type beautiful. Most items were found while
 - [ ] **Bug: `data-count` counts tiles, not pictures.** With one caption per picture, `deck-pictures` gets the number of tiles. The docs say it's the number of pictures. They differ when one captioned paragraph holds several pictures.
 - [ ] **One way to fit content.** Today "too much on the slide" is handled six ways: the text shrink on sections, the picture cap on sections, the CSS height cap on picture groups, text that scales with cell width, the 9–10 "dense" step, and the `r-fit-text` box fit, each with its own numbers. Think through one fit step that every layout uses. Approach: one scale factor for text sizes and gaps together, the same for side-by-side cells, with a floor. Past the floor, the build command may warn; the slide never does.
 - [ ] **Layout names clash.** The `image` layout clashes with "image" (anything not text), and the `sections` layout and `deck-section` clash with "cluster". Pick new names.
-- [ ] **Prose stretches to its content.** Instead of scrolling inside the frame, a prose slide grows as tall as its text.
+- [ ] **Prose stretches to its content.** Instead of scrolling inside the frame, a prose slide grows as tall as its text. Wanted: a whole document can be one slide.
 - [ ] **Charts: replay the animation.** Charts animate once, the first time their slide comes into view (`src/deck-charts.js`). Replay it each time the slide is shown.
 - [ ] **Charts: step through the data.** Reveal a chart one series or one bar per click, like fragments.
 

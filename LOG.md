@@ -2,6 +2,11 @@
 
 What changed and why, one entry per working session, newest first. Open work is in `TODO.md`.
 
+## 2026-11-20: three TODO items (`editor`)
+
+- **Added to 0.3 Editor:** deleting uploaded images more easily, and browsing images already uploaded.
+- **0.4 Slide types:** "Prose stretches to its content" already covered the prose request; added that a whole document as one slide is the aim.
+
 ## 2026-11-20: 0.5 Accessibility (`editor`)
 
 - **New release 0.5 Accessibility** (Fri 11 Dec): decks meet WCAG 2.2 AA. After Slide types, which settles the markup; before Dark mode and Themes, which have to meet its contrast rules. Placeholder plan `notes/accessibility.md`; tasks: write the plan, audit a built deck (contrast, keyboard, screen reader, alt text, reduced motion, language, heading order).
