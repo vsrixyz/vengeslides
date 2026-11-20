@@ -6,7 +6,7 @@ A simple way to make good-looking slide presentations by writing markdown. You t
 
 Tooling may exist underneath, but the person using it shouldn't feel it. It's built on Reveal.js, vendored and pinned: use what Reveal already does (navigation, fragments, speaker notes, print) before writing our own, and never patch files in `vendor/`.
 
-`TODO.md` is the open work, as releases (one a week, in order) with a table of goals and deadlines at the top. `LOG.md` is what changed, one entry per session. `notes/` holds a plan for each release, linked from that table (a placeholder until it's written), plus other design notes; read a release's plan before working on it. and `docs/reference.md` is the reference for users and theme authors.
+`TODO.md` is the open work, as releases (one a week, in order) with a table of goals and deadlines at the top. `LOG.md` is what changed, one entry per session. `notes/` holds a plan for each release, linked from that table (a placeholder until it's written), plus other design notes; read a release's plan before working on it. `docs/reference.md` is the reference for users and theme authors.
 
 ## Principles of Good Design
 
