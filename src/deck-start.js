@@ -43,7 +43,7 @@
     if (deck.accent) {
       document.documentElement.style.setProperty('--deck-theme-1', deck.accent);
     }
-    if (deck.pageNumbering) root.setAttribute('data-page-numbering', '');
+    root.setAttribute('data-reveal', JSON.stringify(deck.reveal));
 
     const template = document.createElement('script');
     template.type = 'text/template';
@@ -83,6 +83,10 @@
       const file = root.getAttribute('data-deck');
       if (file) await fetchDeck(root, new URL(file, location.href).href);
 
+      // Scroll view goes on after the slides are built, so it lays out the finished slides:
+      // Reveal's switch for narrow screens, at any width.
+      const {view, ...options} = JSON.parse(root.getAttribute('data-reveal') || '{}');
+
       await global.Reveal.initialize({
         plugins: [global.RevealMarkdown, global.RevealHighlight],
         hash: true,
@@ -96,17 +100,22 @@
 
         center: false,
         controls: false,
+        controlsTutorial: false,
         progress: false,
-        slideNumber: root.hasAttribute('data-page-numbering') ? 'c' : false,
+        slideNumber: false,
 
         transition: 'fade',
         transitionSpeed: 'fast',
 
-        embedded: true
+        embedded: true,
+
+        // The deck's front matter: page-numbering, transition, arrows and so on.
+        ...options
       });
 
       global.deckChrome(global.Reveal);
       global.deckCharts();
+      if (view === 'scroll') global.Reveal.configure({scrollActivationWidth: Infinity});
     } catch (error) {
       showError(root, error);
     }

@@ -30,10 +30,14 @@
     <button type="button" class="to-top">Top <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 10l4-4 4 4"/></svg></button>
   </header>
   <div class="source-scroll">
-    <details class="card front">
-      <summary><span>Deck</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></summary>
-      <textarea class="front-text" spellcheck="false" aria-label="Front matter"></textarea>
-    </details>
+    <section class="card front">
+      <header>
+        <span>Deck</span>
+        <button type="button" class="fold" aria-expanded="false" aria-label="Show the front matter"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button>
+      </header>
+      <div class="deck-tools" role="toolbar" aria-label="Deck options"></div>
+      <textarea class="front-text" spellcheck="false" aria-label="Front matter" hidden></textarea>
+    </section>
     <div class="slides-list"></div>
   </div>
 </section>

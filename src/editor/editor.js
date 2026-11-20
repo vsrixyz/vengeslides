@@ -273,7 +273,8 @@ async function render() {
     showProblem('deck', error.message);
     return;
   }
-  const html = renderDeck(deck, {runtime})
+  // Auto-advance would move the slide, and so the cursor, while you type.
+  const html = renderDeck({...deck, reveal: {...deck.reveal, autoSlide: 0}}, {runtime})
     .replace('<head>', `<head>\n<base href="${base}" />`);
 
   const frame = document.createElement('iframe');
@@ -294,6 +295,8 @@ async function render() {
   });
   frame.classList.remove('loading');
   preview = reveal;
+  // The accent dot shows the theme's colour, read from the new preview.
+  refreshDeckTools();
   if (reveal) {
     reveal.on('slidechanged', () => followPreview(reveal));
     setCurrent(current);
@@ -314,7 +317,15 @@ const ICONS = {
   image: '<path d="M2.5 3.5h11v9h-11z"/><path d="M2.5 10.5l3-3 3 3 2-2 3 3"/><circle cx="10.5" cy="6" r="1"/>',
   tint: '<path d="M8 2.5c2.2 2.6 3.5 4.6 3.5 6.3a3.5 3.5 0 0 1-7 0c0-1.7 1.3-3.7 3.5-6.3z"/>',
   cards: '<rect x="2" y="4" width="5" height="8" rx="1.3"/><rect x="9" y="4" width="5" height="8" rx="1.3"/>',
-  spectrum: '<path d="M3 3.5v9M6.3 3.5v9M9.7 3.5v9M13 3.5v9"/>'
+  spectrum: '<path d="M3 3.5v9M6.3 3.5v9M9.7 3.5v9M13 3.5v9"/>',
+  theme: '<circle cx="8" cy="8" r="5.5"/><path d="M8 2.5a5.5 5.5 0 0 1 0 11z" style="fill: currentColor"/>',
+  transition: '<path d="M2.5 4.5h7v7h-7zM11.5 4.5v7M13.5 4.5v7"/>',
+  numbers: '<path d="M6.5 3L5 13M11 3l-1.5 10M3 6.3h10.5M2.5 9.7H13"/>',
+  arrows: '<path d="M6 4.5L2.5 8 6 11.5M10 4.5l3.5 3.5-3.5 3.5"/>',
+  progress: '<path d="M2.5 8h11" opacity=".35"/><path d="M2.5 8h6.5" stroke-width="2.6"/>',
+  loop: '<path d="M12.5 7A4.6 4.6 0 0 0 4 5.3M3.5 9a4.6 4.6 0 0 0 8.5 1.7"/><path d="M4 2.8v2.7h2.7M12 13.2v-2.7H9.3"/>',
+  advance: '<circle cx="8" cy="8" r="5.5"/><path d="M8 5v3.2l2.2 1.5"/>',
+  scroll: '<rect x="4.5" y="2.5" width="7" height="11" rx="3.5"/><path d="M8 5v2"/>'
 };
 
 function slideLine(body) {
@@ -398,7 +409,8 @@ function openPanel(anchor, fill) {
   const a = anchor.getBoundingClientRect();
   const p = panel.getBoundingClientRect();
   panel.style.left = `${Math.max(8, Math.min(innerWidth - p.width - 8, a.left + a.width / 2 - p.width / 2))}px`;
-  panel.style.top = `${a.top - p.height - 8}px`;
+  // Above the button, or below it when there's no room (the Deck box sits at the top).
+  panel.style.top = `${a.top - p.height - 8 < 8 ? a.bottom + 8 : a.top - p.height - 8}px`;
 }
 
 function closePanel() {
@@ -528,6 +540,166 @@ function refreshToolbar() {
 
 drawToolbar();
 
+// --- Deck toolbar: the front matter's options, written into its lines. Defaults remove the line.
+
+const deckTools = document.querySelector('.deck-tools');
+const TRANSITIONS = ['none', 'fade', 'slide', 'convex', 'concave', 'zoom'];
+const SPEEDS = ['slow', 'normal', 'fast'];
+const SECONDS = [5, 10, 20, 30, 60];
+const TOGGLES = [['numbers', 'Numbers', 'page-numbering'], ['arrows', 'Arrows', 'arrows'], ['progress', 'Progress', 'progress-bar'], ['loop', 'Loop', 'loop'], ['scroll', 'Scroll', 'scroll']];
+let themes = [];
+// The front matter as last read without an error.
+let deckNow = null;
+
+const capital = word => word[0].toUpperCase() + word.slice(1);
+
+// What the front matter sets, in its own words.
+function deckOptions() {
+  try {
+    const {theme, accent, reveal: r} = deckConfig(`---\n${front.value}\n---\n`);
+    deckNow = {
+      theme, accent,
+      transition: r.transition || 'fade',
+      'transition-speed': {slow: 'slow', default: 'normal'}[r.transitionSpeed] || 'fast',
+      'auto-advance': r.autoSlide ? r.autoSlide / 1000 : null,
+      'page-numbering': !!r.slideNumber, arrows: !!r.controls, 'progress-bar': !!r.progress,
+      loop: !!r.loop, scroll: r.view === 'scroll'
+    };
+  } catch {}
+  return deckNow;
+}
+
+// Sets one key's line: replaced where it is, added after the last line, removed for null.
+function setFront(key, value) {
+  const lines = front.value ? front.value.split('\n') : [];
+  const cr = lines.some(line => line.endsWith('\r')) ? '\r' : '';
+  const at = lines.findIndex(line => new RegExp(`^${key}[ \\t]*:`).test(line));
+  const line = `${key}: ${value}${cr}`;
+  if (value === null) {
+    if (at !== -1) lines.splice(at, 1);
+  } else if (at !== -1) {
+    lines[at] = line;
+  } else {
+    let end = lines.length;
+    while (end > 0 && !lines[end - 1].trim()) end--;
+    lines.splice(end, 0, line);
+  }
+  front.value = lines.join('\n');
+  refreshDeckTools();
+  changed();
+}
+
+// A panel of word buttons, one row per question.
+function choicePanel(anchor, rows, stay) {
+  openPanel(anchor, panel => rows.forEach(({choices, now, pick}) => {
+    const row = document.createElement('div');
+    row.className = 'row choices';
+    choices.forEach(([label, value]) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = label;
+      b.classList.toggle('on', value === now);
+      b.addEventListener('click', () => {
+        pick(value);
+        if (stay) stay(); else closePanel();
+      });
+      row.append(b);
+    });
+    panel.append(row);
+  }));
+}
+
+function themePanel(anchor) {
+  const now = deckOptions()?.theme || null;
+  const choices = [['Default', null], ...themes.map(name => [capital(name), name])];
+  if (now && !themes.includes(now)) choices.push([now.split('/').pop(), now]);
+  choicePanel(anchor, [{choices, now, pick: name => setFront('theme', name)}]);
+}
+
+function transitionPanel(anchor) {
+  const now = deckOptions() || {};
+  choicePanel(anchor, [
+    {choices: TRANSITIONS.map(t => [capital(t), t]), now: now.transition, pick: t => setFront('transition', t === 'fade' ? null : t)},
+    {choices: SPEEDS.map(s => [capital(s), s]), now: now['transition-speed'], pick: s => setFront('transition-speed', s === 'fast' ? null : s)}
+  ], () => transitionPanel(anchor));
+}
+
+function autoPanel(anchor) {
+  const now = deckOptions()?.['auto-advance'] ?? null;
+  const times = now && !SECONDS.includes(now) ? [...SECONDS, now].sort((a, b) => a - b) : SECONDS;
+  choicePanel(anchor, [{choices: [['Off', null], ...times.map(n => [`${n} s`, n])], now, pick: n => setFront('auto-advance', n)}]);
+}
+
+// Any CSS colour as #rrggbb, for the colour picker.
+function hex(colour) {
+  const ctx = document.createElement('canvas').getContext('2d');
+  ctx.fillStyle = colour;
+  return /^#[0-9a-f]{6}$/i.test(ctx.fillStyle) ? ctx.fillStyle : '#000000';
+}
+
+function accentPanel(anchor) {
+  openPanel(anchor, panel => {
+    const now = deckOptions()?.accent;
+    const pick = document.createElement('input');
+    pick.type = 'color';
+    pick.value = hex(now || colourOf('theme-1'));
+    pick.setAttribute('aria-label', 'Accent colour');
+    pick.addEventListener('input', () => setFront('accent', `'${pick.value}'`));
+    const row = document.createElement('div');
+    row.className = 'row';
+    row.append(pick);
+    if (now) {
+      const reset = document.createElement('button');
+      reset.type = 'button';
+      reset.textContent = "Theme's";
+      reset.addEventListener('click', () => { setFront('accent', null); closePanel(); });
+      row.append(reset);
+    }
+    panel.append(row);
+  });
+}
+
+function drawDeckTools() {
+  const accent = button('accent', 'Accent', event => accentPanel(event.currentTarget));
+  accent.querySelector('svg').outerHTML = '<span class="dot"></span>';
+  deckTools.replaceChildren(
+    button('theme', 'Theme', event => themePanel(event.currentTarget)),
+    accent,
+    button('transition', 'Fade', event => transitionPanel(event.currentTarget)),
+    button('advance', 'Advance', event => autoPanel(event.currentTarget)),
+    ...TOGGLES.map(([name, label, key]) => button(name, label, () => setFront(key, deckOptions()?.[key] ? null : 'true')))
+  );
+}
+
+function refreshDeckTools() {
+  const now = deckOptions();
+  if (!now) return;
+  const tool = name => deckTools.querySelector(`[data-tool="${name}"]`);
+  const label = (name, text) => { tool(name).querySelector('span:last-child').textContent = text; };
+  label('theme', now.theme ? capital(now.theme.split('/').pop().replace(/\.css$/, '')) : 'Theme');
+  tool('theme').classList.toggle('on', !!now.theme);
+  tool('accent').classList.toggle('on', !!now.accent);
+  tool('accent').querySelector('.dot').style.background = now.accent || colourOf('theme-1');
+  label('transition', capital(now.transition));
+  tool('transition').classList.toggle('on', now.transition !== 'fade' || now['transition-speed'] !== 'fast');
+  label('advance', now['auto-advance'] ? `${now['auto-advance']} s` : 'Advance');
+  tool('advance').classList.toggle('on', !!now['auto-advance']);
+  TOGGLES.forEach(([name, , key]) => tool(name).classList.toggle('on', now[key]));
+}
+
+drawDeckTools();
+fetch('/_/themes').then(response => response.ok ? response.json() : []).then(list => { themes = list; });
+
+// The arrow folds the front matter's text open and shut.
+const fold = document.querySelector('.front .fold');
+fold.addEventListener('click', () => {
+  const open = front.hidden;
+  front.hidden = !open;
+  fold.setAttribute('aria-expanded', open);
+  fold.closest('.front').classList.toggle('open', open);
+  if (open) front.focus();
+});
+
 async function open() {
   const response = await fetch(SOURCE, {cache: 'no-store'});
   if (!response.ok) {
@@ -541,6 +713,7 @@ async function open() {
   const file = splitFile(await response.text());
   fence = file.fence;
   front.value = file.front;
+  refreshDeckTools();
   ({slides, seps} = splitSlides(file.body));
   drawSlides({index: 0, caret: 0});
   render();
@@ -592,7 +765,7 @@ function changed() {
   }, 300);
 }
 
-front.addEventListener('input', changed);
+front.addEventListener('input', () => { changed(); refreshDeckTools(); });
 
 document.querySelector('.to-top').addEventListener('click', () => {
   document.querySelector('.source-scroll').scrollTo({top: 0});

@@ -59,6 +59,15 @@ Fixed: a finding written as a `>` quote ("No top or recent title in the scan men
 
 Newest first. What changed and why, one entry per working session.
 
+### 2026-11-19: Deck toolbar (`editor`)
+
+- **Why:** the Deck box only showed what a deck already set, so nobody could see what else there was.
+- **Now:** the Deck box's header is a row of buttons: Theme, Accent, Transition (style and speed), Advance, Numbers, Arrows, Progress, Loop, Scroll. Picked from Reveal's ~80 options; the rest are plumbing or fixed by our design (1920×1080 frame, `center`, hash URLs, input).
+- **New front matter:** `transition`, `transition-speed`, `arrows`, `progress-bar`, `loop`, `auto-advance` (seconds), `scroll`. `deckConfig()` turns them, with `page-numbering`, into Reveal options (`deck.reveal`, only what differs from our defaults), carried on `.reveal` as `data-reveal`. `data-page-numbering` is gone. Reveal's arrow tutorial (a bouncing hint) is off.
+- **Scroll view:** Reveal only builds it at start-up, before `deck-chrome.js` has built the slides, so backgrounds went missing. It now goes on afterwards through Reveal's own narrow-screen switch (`scrollActivationWidth: Infinity`).
+- **Editor preview** never auto-advances, since that would move the cursor while you type.
+- **Checked in Chrome** on a copy of content-framework: every button writes and removes its line, the file on disk, the preview's Reveal config, theme and accent; scroll view renders and follows the boxes. Not checked: a built deck with `scroll: true` outside the editor, print/PDF with scroll, arrows and progress bar colours on every theme.
+
 ### 2026-11-19: fitted numbers overflowing their boxes (`editor`, `8ec9793`)
 
 - **Why:** after any re-render in the editor (Spectrum, Cards, a colour, typing), `r-fit-text` in a section grew to 864px and ran off the slide. Not caused by `spectrum`. Reveal resizes `r-fit-text` by width only, on every sync and slide load, and that ran after our height-aware size; mid-load it measured nothing and hit its cap (0.8 × slide height).

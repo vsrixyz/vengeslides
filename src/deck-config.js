@@ -108,20 +108,54 @@
       charts = [...charts, 'chartjs'];
     }
 
-    const numbering = data['page-numbering'];
-    if (numbering !== undefined && numbering !== null && typeof numbering !== 'boolean') {
-      throw new Error('Front matter page-numbering: expected true or false');
-    }
-
     return {
       title: text(data, 'title'),
       description: text(data, 'description'),
       accent,
       theme: text(data, 'theme'),
       charts,
-      pageNumbering: data['page-numbering'] === true,
+      reveal: revealOptions(data),
       markdown
     };
+  }
+
+  const TRANSITIONS = ['none', 'fade', 'slide', 'convex', 'concave', 'zoom'];
+  const SPEEDS = {slow: 'slow', normal: 'default', fast: 'fast'};
+
+  function flag(data, key) {
+    const raw = data[key];
+    if (raw === undefined || raw === null) return false;
+    if (typeof raw !== 'boolean') throw new Error(`Front matter ${key}: expected true or false`);
+    return raw;
+  }
+
+  function oneOf(data, key, choices) {
+    const raw = text(data, key);
+    if (raw === null) return null;
+    if (!choices.includes(raw)) throw new Error(`Front matter ${key}: use ${choices.join(', ')}`);
+    return raw;
+  }
+
+  // Reveal's own options, only where the deck changes our defaults (see deck-start.js).
+  function revealOptions(data) {
+    const options = {};
+    if (flag(data, 'page-numbering')) options.slideNumber = 'c';
+    const transition = oneOf(data, 'transition', TRANSITIONS);
+    if (transition && transition !== 'fade') options.transition = transition;
+    const speed = oneOf(data, 'transition-speed', Object.keys(SPEEDS));
+    if (speed && speed !== 'fast') options.transitionSpeed = SPEEDS[speed];
+    if (flag(data, 'arrows')) options.controls = true;
+    if (flag(data, 'progress-bar')) options.progress = true;
+    if (flag(data, 'loop')) options.loop = true;
+    if (flag(data, 'scroll')) options.view = 'scroll';
+    const seconds = data['auto-advance'];
+    if (seconds !== undefined && seconds !== null && seconds !== false) {
+      if (typeof seconds !== 'number' || seconds < 0) {
+        throw new Error('Front matter auto-advance: expected a number of seconds');
+      }
+      if (seconds > 0) options.autoSlide = seconds * 1000;
+    }
+    return options;
   }
 
   global.deckConfig = deckConfig;

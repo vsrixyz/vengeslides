@@ -71,7 +71,7 @@ npx vengeslides edit deck.md
 
 Opens `deck.md` straight in the editor; the address to open is printed. The deck must be in the folder you run it in, or beneath it.
 
-The editor has the deck on the left and the markdown on the right, with a sidebar on the far left: the VENGE mark, then a library tab that goes back to the library (saving first). The library page has the same sidebar. The front matter folds open in a Deck box above the slides, and each slide has its own box: click into one to show that slide, or change slide in the preview to bring its box into view. Typing a `---` line in a box splits it in two. Inside a box, ↓ at the very end goes to the next slide and ↑ at the very start to the one before, so the boxes read like one document. Hover a box for its delete button and, on its lower edge, a + that adds a slide after it. The pane's header stays at the top, with Top to scroll back up.
+The editor has the deck on the left and the markdown on the right, with a sidebar on the far left: the VENGE mark, then a library tab that goes back to the library (saving first). The library page has the same sidebar. The Deck box above the slides sets the front matter's options with buttons: Theme (Default or a built-in theme), Accent (a colour picker; Theme's takes it off), Transition (style and speed), Advance (off or a number of seconds), and Numbers, Arrows, Progress, Loop and Scroll, each on or off. Each writes or removes its line; an option left at its default has no line. Its arrow folds the front matter's text open, and each slide has its own box: click into one to show that slide, or change slide in the preview to bring its box into view. Typing a `---` line in a box splits it in two. Inside a box, ↓ at the very end goes to the next slide and ↑ at the very start to the one before, so the boxes read like one document. Hover a box for its delete button and, on its lower edge, a + that adds a slide after it. The pane's header stays at the top, with Top to scroll back up.
 
 The toolbar under the preview sets the current slide's options by writing its `<!-- .slide: -->` line, which stays in the box: Auto, Split or Prose (tapping Split or Prose again goes back to Auto); Colour (0 is the theme's own background, then theme colours 1–5, card and ink); Image (a link, or Upload, which copies the file into `assets/` beside the deck, adding -2 to the name if a different file has it); Tint, once there's an image, which picks the photo's colour; and Cards and Spectrum, on a slide with sections. Outside a text box (Esc leaves one), M slides the markdown out and back, ← → ↑ ↓ change slide and Esc shows every slide. Your typing is saved to `deck.md` about 300 ms after you stop. If the file changes on disk in the meantime, the editor doesn't overwrite it: it says so, and you reload the page. Set `PORT` to use another port.
 
@@ -127,6 +127,13 @@ All options are optional.
 | `theme` | none | A built-in theme name (`dark`, `signal`) or a path to your own CSS file, relative to the deck file. |
 | `charts` | `[]` | Chart libraries for charts written as JSON: `chartjs`, `echarts`. A deck that links a `.csv` file gets `chartjs` on its own. |
 | `page-numbering` | `false` | Shows Reveal's slide number in the bottom right corner of the window. The first slide has none. |
+| `transition` | `fade` | How one slide gives way to the next: `none`, `fade`, `slide`, `convex`, `concave` or `zoom`. Reveal's transitions. |
+| `transition-speed` | `fast` | `slow`, `normal` or `fast`. |
+| `arrows` | `false` | Shows Reveal's arrows in the bottom right corner. |
+| `progress-bar` | `false` | Shows Reveal's progress bar along the bottom. |
+| `loop` | `false` | After the last slide, goes back to the first. |
+| `auto-advance` | off | Moves to the next slide by itself every this many seconds: `auto-advance: 10`. `0` is off. The editor's preview doesn't advance. |
+| `scroll` | `false` | Shows the deck as one long page you scroll, with Reveal's scroll view. |
 
 Other keys are ignored. Front matter is a small part of YAML: one `key: value` per line, with text, numbers, `true`/`false` and `[lists]`. Anything else (nesting, multi-line values) stops with an error that names the line.
 
