@@ -3,7 +3,6 @@ title: Health You Can Build
 description: Inter core messaging framework, v2.
 page-numbering: true
 accent: '#15355f'
-theme: 
 ---
 
 <!-- .slide: class="dark" data-background-color="theme-1" -->

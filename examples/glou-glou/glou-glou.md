@@ -17,17 +17,14 @@ accent: '#182b3f'
 
 # Chart libraries, for charts written as JSON: chartjs, echarts. CSV charts don't need this.
 charts: ["chartjs"]
-arrows: true
-theme: dark
+transition: convex
 ---
 
-mm#### Venge-FYI <!-- .element: class="eyebrow" -->
+### Venge Slides <!-- .element: class="eyebrow" -->
 
-# Easy Markdown Decks
+# Markdown decks that look great
 
-I want prose here
-
-## A revenge project
+## A revenge story
 
 ### November 2026
 
@@ -39,7 +36,7 @@ I want prose here
 
 ---
 
-<!-- .slide: class="dark" -->
+<!-- .slide: class="" -->
 
 #### The eyebrow is marked <!-- .element: class="eyebrow" -->
 
@@ -116,6 +113,18 @@ Prose is for more than a few sentences. The text sits in one column and lines up
       - Level down again
 
 You can add more text here.
+
+---
+
+<!-- .slide: class="dark" data-background-color="theme-1" -->
+
+# Headline
+first column
+
+# Add more text
+second column
+
+
 
 ---
 
@@ -372,9 +381,9 @@ One caption for both photos.
 
 ---
 
-<!-- .cluster: class="bleed" -->
+<!-- .cluster: class="bleed" --> 
 ![First wide test photo](assets/wide-1.jpg)
-![Second wide test photo](assets/wide-3.jpg)
+![Second wide test photo](assets/wide-3.jpg) 
 ![Third wide test photo](assets/wide-5.jpg)
 
 ---
@@ -405,7 +414,7 @@ So this slide is a prose slide.
 
 ---
 
-<!-- .slide: class="dark" data-background-color="theme-1" -->
+<!-- .slide: class="dark" data-background-color="theme-5" -->
 
 # A slide in theme-1
 
@@ -434,6 +443,8 @@ Each person builds slides their own way, so no two decks look the same.
 - Everyone writes Markdown
 - Text and images go in the right place on their own
 - The preview shows each slide as you type
+
+
 
 ---
 

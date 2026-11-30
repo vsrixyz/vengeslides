@@ -2,6 +2,12 @@
 
 What changed and why, one entry per working session, newest first. Open work is in `TODO.md`.
 
+## 2026-11-29: example deck edits from the editor (`editor`)
+
+- **Committed edits made while trying the editor.** Glou-glou has a new title and subtitle, the `convex` transition and a two-column test slide, and no longer sets `arrows` or `theme`. Focus-mode has a speaker note, and content-framework loses an empty `theme:` line.
+- **Added `examples/glou-glou/assets/2025-11-18-153612.png`.** No deck uses it yet.
+- **Not checked:** these decks haven't been built or looked at in a browser, and the tests weren't run.
+
 ## 2026-11-20: three TODO items (`editor`)
 
 - **Added to 0.3 Editor:** deleting uploaded images more easily, and browsing images already uploaded.

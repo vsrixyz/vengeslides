@@ -156,6 +156,8 @@ Different contexts can help stress-test your language.
 ![The user's point of view](assets/user-point-of-view.png)
 ![Continued refinement](assets/refinement.jpg)
 
+Note: this is speaker notes
+
 ---
 
 ![The focus mode setting on the settings page](assets/final-design.svg)
