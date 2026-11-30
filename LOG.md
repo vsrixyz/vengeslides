@@ -2,6 +2,11 @@
 
 What changed and why, one entry per working session, newest first. Open work is in `TODO.md`.
 
+## 2026-11-29: editor merged into `main` (`main`)
+
+- **`editor` merged into `main`.** `main` had no commits of its own since the branches split, so `main` just moved forward to `c68b40c` and no merge commit was needed. Nothing was pushed.
+- **Checked:** `npm test` passes on `editor` before the merge (20 of 20). The test servers need a local port, which the sandbox blocks, so the tests ran outside it.
+
 ## 2026-11-29: example deck edits from the editor (`editor`)
 
 - **Committed edits made while trying the editor.** Glou-glou has a new title and subtitle, the `convex` transition and a two-column test slide, and no longer sets `arrows` or `theme`. Focus-mode has a speaker note, and content-framework loses an empty `theme:` line.
