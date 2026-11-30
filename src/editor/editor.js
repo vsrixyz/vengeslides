@@ -720,6 +720,48 @@ async function open() {
   ({slides, seps} = splitSlides(file.body));
   drawSlides({index: 0, caret: 0});
   render();
+  setInterval(follow, 1000);
+}
+
+// The file wins: a change made elsewhere replaces the boxes, keeping your slide and cursor.
+function load(text, tag) {
+  etag = tag;
+  const active = document.activeElement;
+  const box = boxes().findIndex(b => b.contains(active));
+  const caret = active?.selectionStart ?? 0;
+  const file = splitFile(text);
+  fence = file.fence;
+  front.value = file.front;
+  if (active === front) front.setSelectionRange(caret, caret);
+  refreshDeckTools();
+  ({slides, seps} = splitSlides(file.body));
+  current = Math.min(current, slides.length - 1);
+  const index = Math.min(box, slides.length - 1);
+  drawSlides(box === -1 ? null : {index, caret: Math.min(caret, slides[index].body.length)});
+  showProblem('save', '');
+  render();
+}
+
+// Saves bump this, so a check that started before a save doesn't load our own text back.
+let saves = 0;
+
+async function follow() {
+  if (document.hidden || saving || timer || problems.save) return;
+  const before = saves;
+  let response;
+  try {
+    response = await fetch(SOURCE, {cache: 'no-store'});
+  } catch {
+    return;
+  }
+  if (!response.ok || saves !== before || saving || timer) return;
+  const tag = response.headers.get('ETag');
+  if (tag !== etag) load(await response.text(), tag);
+}
+
+async function reloadFile() {
+  const response = await fetch(SOURCE, {cache: 'no-store'});
+  if (response.ok) load(await response.text(), response.headers.get('ETag'));
 }
 
 // One save at a time; typing during a save saves again after it.
@@ -735,11 +777,19 @@ async function save() {
       showProblem('save', 'Not saved: the editor server is not running. Your text is still here.');
       break;
     }
+    if (response.status === 409) {
+      unsaved = false;
+      saving = false;
+      clearTimeout(timer);
+      timer = null;
+      return reloadFile();
+    }
     if (!response.ok) {
       showProblem('save', `Not saved: ${await response.text()}`);
       break;
     }
     etag = response.headers.get('ETag');
+    saves += 1;
     showProblem('save', '');
   }
   saving = false;

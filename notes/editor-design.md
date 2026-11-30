@@ -68,7 +68,7 @@ This is tooling, so it fails loudly (see CLAUDE.md). Slides still never show war
 
 - **The deck file doesn't exist:** the command stops with `error: deck file not found: …`.
 - **A save fails:** a message bar in the editor and a line in the terminal. The text stays in the box.
-- **The file changes in another editor:** if you have no unsaved typing, the box reloads. If you do, a message bar asks whether to keep yours or load theirs. Nothing is overwritten silently.
+- **The file changes in another editor:** the file wins. The editor checks it every second while its tab is showing and loads any change, keeping the slide and cursor. If a save is refused because the file changed first, the editor loads the file and drops the typing that wasn't saved yet (decided 2026-11-29: simpler than asking, and the window is about 300 ms).
 
 ## Unverified
 

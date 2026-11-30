@@ -2,6 +2,13 @@
 
 What changed and why, one entry per working session, newest first. Open work is in `TODO.md`.
 
+## 2026-11-29: the editor follows the file (`main`)
+
+- **Changes made elsewhere now show up in the editor.** Before, the editor read the deck once. After a change in another editor, it showed old text, refused every save, and reloading lost the typing. Now it checks the file every second while its tab is showing and loads any change, keeping your slide and cursor (`src/editor/editor.js`).
+- **The other change always wins.** If a save is refused because the file changed first, the editor loads the file and drops the typing that wasn't saved yet. We chose this over asking keep-mine-or-theirs, since the window is about 300 ms. The server's refusal message no longer says to reload.
+- **Docs:** `docs/reference.md` (editor), `notes/editor-design.md` (when something goes wrong). The item is removed from `TODO.md`, and the table's next step for 0.3 is now search.
+- **Checked in Chrome** on a three-slide test deck: a change on disk shows in the box and the preview with the cursor kept, normal typing saves and stays, typing right after an outside change is replaced by the file, a front matter change updates the Deck box and the theme, and there were no console errors. **Not checked:** a large deck (it reads the whole file every second), or two editor tabs on one deck.
+
 ## 2026-11-29: editor merged into `main` (`main`)
 
 - **`editor` merged into `main`.** `main` had no commits of its own since the branches split, so `main` just moved forward to `c68b40c` and no merge commit was needed. Nothing was pushed.

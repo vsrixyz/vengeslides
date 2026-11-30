@@ -17,7 +17,7 @@ accent: '#182b3f'
 
 # Chart libraries, for charts written as JSON: chartjs, echarts. CSV charts don't need this.
 charts: ["chartjs"]
-transition: convex
+transition: none
 ---
 
 ### Venge Slides <!-- .element: class="eyebrow" -->
@@ -69,6 +69,8 @@ This is some text other the slide
 ### The chin goes at the bottom.
 
 ---
+
+<!-- .slide: data-background-color="theme-4" -->
 
 # One paragraph
 

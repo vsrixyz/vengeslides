@@ -4,7 +4,7 @@ Open work, as releases: one per week, in this order. What's done goes in `LOG.md
 
 | Release | Goal | Deadline | Plan | Next |
 | --- | --- | --- | --- | --- |
-| [0.3 Editor](#03-editor) | Writing a deck in the browser feels easy | Fri 27 Nov | [editor-design.md](notes/editor-design.md) | "Changed on disk" loses typing |
+| [0.3 Editor](#03-editor) | Writing a deck in the browser feels easy | Fri 27 Nov | [editor-design.md](notes/editor-design.md) | Search in the markdown pane |
 | [0.4 Slide types](#04-slide-types) | A few slide types, each one beautiful | Fri 4 Dec | [grid-design.md](notes/grid-design.md) | The eyebrow and the content |
 | [0.5 Accessibility](#05-accessibility) | Decks meet WCAG 2.2 AA | Fri 11 Dec | [accessibility.md](notes/accessibility.md) (to write) | Write the plan |
 | [0.6 Dark mode](#06-dark-mode) | Light and dark that really work | Fri 18 Dec | [dark-mode.md](notes/dark-mode.md) (to write) | Decide what light and dark mean |
@@ -22,7 +22,6 @@ Open work, as releases: one per week, in this order. What's done goes in `LOG.md
 Plan: [`notes/editor-design.md`](notes/editor-design.md).
 
 - [ ] **Finish the editor.** Built: `npm run venge` (library) and `npm run edit`, a box per slide, live preview, saved as you type, the slide toolbar and the Deck toolbar. Still to do: search in the markdown pane (a place for it in the pane's sticky header), the Add slide picker, then a version with no install.
-- [ ] **"Changed on disk" loses the box's text.** The editor says to reload, but reloading replaces the box with the file, and there's no draft kept, so unsaved typing is gone. Proposed fix: the editor follows the file, loading changes from disk whenever the box has nothing unsaved. Add a way to collapse the editor: collapsed, it saves first and the disk wins; open, unsaved typing wins. Not decided: whether an open box with nothing unsaved still loads from disk (proposed: yes, or a keystroke saves stale text over the change).
 - [ ] **A slide's layout label can say `grid`.** Seen on glou-glou slide 9 (a quote); expected `headline`. Not reproduced in Chrome later: no box said `grid`.
 - [ ] **Bug: the servers don't pick up `lib/` changes.** `scripts/dev.js` rebuilds `dist/` when `src/` or `vendor/` changes, but `lib/render.js` and the front matter reader (`src/deck-config.js`) are loaded once at start. A new front matter option does nothing until `npm run dev` is restarted, and nothing says so. The editor's server (`npm run venge`) has the same problem with `lib/edit.js` and `lib/library.js`: a server started before the upload code refused uploads with a bare 403.
 - [ ] **Make slide and cluster options easier to add.** They are HTML comments (`<!-- .slide: class="dark" -->`, `<!-- .cluster: class="stack" -->`), and one slip, such as a missing colon, quietly does nothing. How is not decided.
