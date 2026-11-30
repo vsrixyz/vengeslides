@@ -23,7 +23,6 @@ Plan: [`notes/editor-design.md`](notes/editor-design.md).
 
 - [ ] **Finish the editor.** Built: `npm run venge` (library) and `npm run edit`, a box per slide, live preview, saved as you type, the slide toolbar and the Deck toolbar. Still to do: search in the markdown pane (a place for it in the pane's sticky header), the Add slide picker, then a version with no install.
 - [ ] **A slide's layout label can say `grid`.** Seen on glou-glou slide 9 (a quote); expected `headline`. Not reproduced in Chrome later: no box said `grid`.
-- [ ] **Bug: the servers don't pick up `lib/` changes.** `scripts/dev.js` rebuilds `dist/` when `src/` or `vendor/` changes, but `lib/render.js` and the front matter reader (`src/deck-config.js`) are loaded once at start. A new front matter option does nothing until `npm run dev` is restarted, and nothing says so. The editor's server (`npm run venge`) has the same problem with `lib/edit.js` and `lib/library.js`: a server started before the upload code refused uploads with a bare 403.
 - [ ] **Make slide and cluster options easier to add.** They are HTML comments (`<!-- .slide: class="dark" -->`, `<!-- .cluster: class="stack" -->`), and one slip, such as a missing colon, quietly does nothing. How is not decided.
 - [ ] **Some WYSIWYG editing.**
 - [ ] **Uploaded images: easier to delete.**

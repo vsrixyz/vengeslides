@@ -534,7 +534,7 @@ These are public: themes and your own CSS can rely on them.
 npm run dev
 ```
 
-Serves `examples/` at http://localhost:8080 with live reload. Each folder is a deck: an `index.html` is served as is, otherwise the first `.md` that starts with front matter is shown. Set `PORT` to change the port.
+Serves `examples/` at http://localhost:8080 with live reload. Each folder is a deck: an `index.html` is served as is, otherwise the first `.md` that starts with front matter is shown. Set `PORT` to change the port. When the server's own code changes (`lib/`, `scripts/` or `src/deck-config.js`), it restarts by itself; reload the page to see the change. `npm run venge` and `npm run edit` do the same for `lib/`, `bin/` and `src/deck-config.js`.
 
 ```bash
 npm run build examples/glou-glou/glou-glou.md

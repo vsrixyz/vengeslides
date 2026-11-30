@@ -2,6 +2,12 @@
 
 What changed and why, one entry per working session, newest first. Open work is in `TODO.md`.
 
+## 2026-11-30: the servers restart when their code changes (`main`)
+
+- **`npm run dev`, `npm run venge` and `npm run edit` restart by themselves** when their own code changes. Before, each server loaded its code once, so a change to `lib/` or the front matter reader did nothing until a manual restart, and nothing said so. They now use Node's built-in watch: `lib/`, `src/deck-config.js`, and `scripts/` or `bin/` (`package.json`). Pages don't reload by themselves after a restart; reload to see the change.
+- **Checked** on a throwaway copy of the project. Without the fix, a change to `lib/page.js` didn't show until a restart. With it, the change showed on both servers without a manual restart, and a change to `src/deck-config.js` also restarted the server. 20 of 20 tests pass.
+- **Left out of the commit:** editor edits to `examples/glou-glou/glou-glou.md` and `test/fixtures/deck.md` from 29 Nov. The test deck edit makes the snapshot test fail.
+
 ## 2026-11-29: the editor follows the file (`main`)
 
 - **Changes made elsewhere now show up in the editor.** Before, the editor read the deck once. After a change in another editor, it showed old text, refused every save, and reloading lost the typing. Now it checks the file every second while its tab is showing and loads any change, keeping your slide and cursor (`src/editor/editor.js`).
