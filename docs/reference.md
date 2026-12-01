@@ -546,7 +546,7 @@ Builds a deck from this repo with the CLI, into `build/glou-glou/`. Open its `in
 npm run venge
 ```
 
-Opens the library of `examples/` at http://localhost:8090; pick a deck to edit it. It saves to the file as you type. `npm run edit examples/glou-glou/glou-glou.md` opens one deck straight away.
+Opens the library of `examples/` at http://localhost:8090; pick a deck to edit it. It saves to the file as you type. `npm run edit examples/glou-glou/glou-glou.md` opens one deck straight away. The tests' own decks in `test/` aren't listed, so they aren't changed by accident.
 
 ```bash
 npm test

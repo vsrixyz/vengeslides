@@ -2,6 +2,12 @@
 
 What changed and why, one entry per working session, newest first. Open work is in `TODO.md`.
 
+## 2026-11-30: the test deck stays out of the library (`main`)
+
+- **The library no longer lists this package's `test/` folder** (`lib/library.js`). The test deck showed up beside the examples, so it got edited in the editor by mistake, which broke the snapshot test. Only this package's own `test/` is skipped; a `test` folder in someone's own decks is still listed. Documented under "Working on this package" in `docs/reference.md`.
+- **Checked:** the library from the repo folder lists the 7 example decks and no test deck. 20 of 20 tests pass. Not checked in the browser.
+- **Undone, as asked:** the 29 Nov editor edits to `test/fixtures/deck.md`.
+
 ## 2026-11-30: the servers restart when their code changes (`main`)
 
 - **`npm run dev`, `npm run venge` and `npm run edit` restart by themselves** when their own code changes. Before, each server loaded its code once, so a change to `lib/` or the front matter reader did nothing until a manual restart, and nothing said so. They now use Node's built-in watch: `lib/`, `src/deck-config.js`, and `scripts/` or `bin/` (`package.json`). Pages don't reload by themselves after a restart; reload to see the change.
