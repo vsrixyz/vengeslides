@@ -44,7 +44,7 @@ transition: none
 
 ## ## h2 for subheadings
 
-### ### Guess what this is
+### ### This is H3 as you would expect
 
 ---
 
