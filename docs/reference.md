@@ -169,6 +169,7 @@ Reveal's keys work: arrows or space to move, F for full screen. Also:
 | --- | --- |
 | Esc | The overview: every slide, each with its number. Swipe sideways or scroll to move through them; click one to open it. |
 | G | Reveal's jump box: type a slide number, then Enter, to go to it |
+| M | Shows or hides the current slide's markdown beside the deck, with its number and slide type. Not in the editor, which has its own markdown pane. Never printed. |
 
 ### PDF
 
@@ -527,6 +528,8 @@ These are public: themes and your own CSS can rely on them.
 | `deck-ready` | `.reveal` | Slides are built. Slides are hidden until then. |
 | `is-first` | Reveal's `.slide-number` | Hides the number on the first slide |
 | `deck-error` | `pre` | The deck failed to load |
+| `deck-source` | `aside` | The markdown panel (M). Children: `deck-source__head`, `deck-source__count`, `deck-source__type`, `deck-source__code`. |
+| `source-open` | `body` | The markdown panel is showing |
 
 ## Working on this package
 
@@ -562,7 +565,7 @@ Rebuilds `dist/` from `src/` and `vendor/`. `deck.js` and `deck.css` are the fil
 
 | Folder | Holds |
 | --- | --- |
-| `src/` | The runtime: `deck-config.js` (front matter), `deck-chrome.js` (builds slides), `deck-charts.js`, `deck-start.js` (starts it all). CSS: `deck-tokens.css` (the base theme), `deck-layouts.css` (where cells and blocks go on each slide type), `deck-elements.css` (how text, lists, code and tables look), `deck-page.css` (overview, load errors) |
+| `src/` | The runtime: `deck-config.js` (front matter), `deck-chrome.js` (builds slides), `deck-charts.js`, `deck-source.js` (the M panel), `deck-start.js` (starts it all). CSS: `deck-tokens.css` (the base theme), `deck-layouts.css` (where cells and blocks go on each slide type), `deck-elements.css` (how text, lists, code and tables look), `deck-page.css` (overview, M panel, load errors) |
 | `src/themes/` | Built-in themes: `dark`, `signal` |
 | `src/editor/` | The editor page, served by `vengeslides` (`lib/edit.js`, with the library in `lib/library.js`) |
 | `lib/`, `bin/` | The CLI and the dev server's renderer |

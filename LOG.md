@@ -2,6 +2,14 @@
 
 What changed and why, one entry per working session, newest first. Open work is in `TODO.md`.
 
+## 2026-12-07: M shows the markdown again in published decks (`main`)
+
+- **Back:** in a published deck, M opens the current slide's markdown in a panel beside the slides, with the slide number and type; M or Hide closes it. It was removed on 19 Nov when the editor got its own markdown pane, and was missed on V's website. Rebuilt from the old `deck-source.js` and its CSS, starting closed.
+- **Not in the editor:** the editor's preview marks its deck `data-editor`, so its own M (hiding the markdown pane) is the only one. Not printed.
+- **Left out:** the old `source: true` option that started the panel open, and the dotted red line for hidden sections.
+- **Docs:** the Presenting keys table, the page classes table and the file list in `docs/reference.md`.
+- **Checked** in headless Chrome Dev on glou-glou (the extension wasn't connected): the panel is closed at first, M on slide 2 opens it with slide 2's markdown and the deck narrows beside it, and a second M closes it. In the editor, M hides the markdown pane and the preview has no panel. 20 of 20 tests pass. **Not checked:** on V's website, or at phone width.
+
 ## 2026-11-30: the test deck stays out of the library (`main`)
 
 - **The library no longer lists this package's `test/` folder** (`lib/library.js`). The test deck showed up beside the examples, so it got edited in the editor by mistake, which broke the snapshot test. Only this package's own `test/` is skipped; a `test` folder in someone's own decks is still listed. Documented under "Working on this package" in `docs/reference.md`.

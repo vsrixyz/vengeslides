@@ -82,6 +82,8 @@
     try {
       const file = root.getAttribute('data-deck');
       if (file) await fetchDeck(root, new URL(file, location.href).href);
+      const template = root.querySelector('[data-markdown] > script[type="text/template"]');
+      const markdown = template ? template.textContent.replace(/__SCRIPT_END__/g, '</script>') : '';
 
       // Scroll view goes on after the slides are built, so it lays out the finished slides:
       // Reveal's switch for narrow screens, at any width.
@@ -119,6 +121,7 @@
 
       global.deckChrome(global.Reveal);
       global.deckCharts();
+      if (!root.hasAttribute('data-editor')) global.deckSource(global.Reveal, markdown);
       if (view === 'scroll') global.Reveal.configure({scrollActivationWidth: Infinity});
     } catch (error) {
       showError(root, error);

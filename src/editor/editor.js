@@ -278,7 +278,9 @@ async function render() {
   }
   // Auto-advance would move the slide, and so the cursor, while you type.
   const html = renderDeck({...deck, reveal: {...deck.reveal, autoSlide: 0}}, {runtime})
-    .replace('<head>', `<head>\n<base href="${base}" />`);
+    .replace('<head>', `<head>\n<base href="${base}" />`)
+    // The editor has its own markdown pane, so the deck's M panel stays off.
+    .replace('<div class="reveal"', '<div class="reveal" data-editor');
 
   const frame = document.createElement('iframe');
   frame.className = 'loading';
