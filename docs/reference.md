@@ -16,6 +16,18 @@ It gives you slide types, layout, design tokens and a theme file format, all bui
 
 There are three ways to use it. All need the files in `dist/`.
 
+### Installing
+
+It isn't on npm yet, so install it from GitHub. In your site's folder:
+
+```bash
+npm install github:vsrixyz/vengeslides#$(git ls-remote https://github.com/vsrixyz/vengeslides.git main | cut -f1)
+```
+
+This installs the newest version and records its exact commit in your `package.json`, so your site keeps that version until you choose another. A plain `npm install` keeps it too.
+
+**To update,** run the same command again; it picks up the newest commit. Then restart or rebuild your site so it copies the new `dist/` (for example, `assets/venge/` in the example under [From code](#3-from-code)). Commit the changed `package.json` and `package-lock.json` in your site.
+
 ### 1. Drop-in files (no build step)
 
 Copy `dist/` to your site, then add a page like this next to your `deck.md`:
@@ -42,7 +54,7 @@ The page must be served over http(s). Browsers block `fetch()` for pages opened 
 
 ### 2. The CLI
 
-The command is `vengeslides`; `venge` is the same command with a shorter name. Installed globally (`npm install -g vengeslides`), either one runs from any folder without `npx`.
+The command is `vengeslides`; `venge` is the same command with a shorter name. Once it's [installed](#installing) in a project, `npx vengeslides` runs it from that project's folder.
 
 ```bash
 npx vengeslides build deck.md --out public/my-talk

@@ -132,6 +132,7 @@ Plan: [`notes/obsidian-plugin.md`](notes/obsidian-plugin.md). A separate repo; a
 Plan: [`notes/docs.md`](notes/docs.md) (a placeholder).
 
 - [ ] **Write the plan.** `notes/docs.md` is a placeholder: goal, what's decided, what's left out, how it works.
+- [ ] **README's slide types are out of date.** It lists `big`, `figure`, `cards`, `columns` and `chart`; `big` is gone and the layouts are now auto, `split` and `prose`.
 
 ## 1.0 Full release
 

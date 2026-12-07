@@ -24,6 +24,14 @@ Opens a library of the example decks at http://localhost:8090. Pick one to edit 
 
 ## Use it on a site
 
+Install it in your site's folder. It isn't on npm yet, so this installs the newest version from GitHub:
+
+```bash
+npm install github:vsrixyz/vengeslides#$(git ls-remote https://github.com/vsrixyz/vengeslides.git main | cut -f1)
+```
+
+Your site keeps that version until you run the same command again to update. Then restart or rebuild the site so it copies the new `dist/`.
+
 Either build each deck with the command above, or copy `dist/` to your site and add a page next to your `deck.md`:
 
 ```html

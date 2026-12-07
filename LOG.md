@@ -2,6 +2,13 @@
 
 What changed and why, one entry per working session, newest first. Open work is in `TODO.md`.
 
+## 2026-12-07: installing on a site, in the README and reference (`main`)
+
+- **New:** "Installing" in `docs/reference.md` and a short version in the README "Use it on a site". It isn't on npm, so one command installs the newest commit from GitHub by name; running it again updates, then the site is restarted or rebuilt so it copies the new `dist/`. Asked for after V's site kept serving an old runtime: its `package.json` pins a commit, so a plain `npm install` changed nothing.
+- **Fixed in the reference:** it said `npm install -g vengeslides`, which can't work while the package isn't on npm. Now it says `npx vengeslides` once installed in a project.
+- **Checked:** the command's lookup prints the newest commit (`abfc8ef`), and installing a named commit into a new project works. **Not checked:** running it again over an older install. In this sandbox, any npm install that had to swap one git version for another, or look up a branch, hung, even outside the sandbox over https. So following `main` with `npm update` (suggested to V earlier) is unconfirmed and not in the docs.
+- **TODO (0.13 Docs):** the README's slide type list is out of date.
+
 ## 2026-12-07: M shows the markdown again in published decks (`main`)
 
 - **Back:** in a published deck, M opens the current slide's markdown in a panel beside the slides, with the slide number and type; M or Hide closes it. It was removed on 19 Nov when the editor got its own markdown pane, and was missed on V's website. Rebuilt from the old `deck-source.js` and its CSS, starting closed.
